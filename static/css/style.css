@@ -117,7 +117,7 @@ img {
     left: 0;
     width: 100%;
     z-index: 100;
-    padding: 1.1rem 0;
+    padding: 0.5rem 0;
     background: rgba(13, 31, 60, 0.55);
     backdrop-filter: blur(22px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -140,7 +140,42 @@ img {
 .navbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    justify-content: center;
+    gap: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-inverse) !important;
+    text-transform: uppercase;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.navbar-brand:hover {
+    opacity: 0.95;
+    text-decoration: none;
+}
+
+.navbar-brand:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.navbar-brand:active {
+    transform: scale(0.98);
+}
+
+.navbar-brand i {
+    font-size: 1.35rem;
+    color: var(--brand-secondary);
+}
+
+.navbar-logo-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -148,9 +183,41 @@ img {
     text-transform: uppercase;
 }
 
-.navbar-brand i {
+.navbar-logo-text i {
     font-size: 1.35rem;
     color: var(--brand-secondary);
+}
+
+.navbar-logo {
+    height: 85px;
+    width: auto;
+    max-width: 320px;
+    min-width: 200px;
+    object-fit: contain;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    will-change: transform, filter;
+}
+
+.navbar-brand:hover .navbar-logo {
+    transform: scale(1.08) translateY(-1px);
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.25));
+}
+
+.navbar-scrolled .navbar-logo {
+    height: 60px;
+    max-width: 240px;
+    min-width: 160px;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s ease;
+}
+
+.navbar-scrolled .navbar-brand:hover .navbar-logo {
+    transform: scale(1.06) translateY(-1px);
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.2));
 }
 
 .navbar-nav .nav-link {
@@ -160,7 +227,7 @@ img {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: rgba(255, 255, 255, 0.82) !important;
-    padding: 0.6rem 0.9rem;
+    padding: 0.5rem 0.8rem;
     transition: var(--transition-base);
 }
 
@@ -228,7 +295,7 @@ img {
 }
 
 main {
-    padding-top: 86px;
+    padding-top: 95px;
 }
 
 /* Сообщения */
@@ -1277,6 +1344,38 @@ main {
     margin-bottom: 1.4rem;
 }
 
+.footer-logo {
+    height: 80px;
+    width: auto;
+    max-width: 320px;
+    min-width: 200px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: block;
+    margin-bottom: 0.5rem;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    will-change: transform, filter, opacity;
+}
+
+.footer-logo:hover {
+    opacity: 0.95;
+    transform: scale(1.05) translateY(-3px);
+    filter: brightness(0) invert(1) drop-shadow(0 6px 12px rgba(255, 255, 255, 0.15));
+}
+
+.footer-logo-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-logo-text i {
+    font-size: 1.5rem;
+    color: var(--brand-secondary);
+}
+
 .footer a {
     color: rgba(255, 255, 255, 0.75);
     display: inline-flex;
@@ -1525,13 +1624,40 @@ main {
     }
 
     .navbar .btn {
-        padding: 0.6rem 1.4rem;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
     }
 }
 
 @media (max-width: 767.98px) {
     main {
-        padding-top: 76px;
+        padding-top: 90px;
+    }
+
+    .navbar-logo {
+        height: 65px;
+        max-width: 260px;
+        min-width: 170px;
+    }
+
+    .navbar-scrolled .navbar-logo {
+        height: 55px;
+        max-width: 220px;
+        min-width: 150px;
+    }
+
+    .navbar-brand:hover .navbar-logo {
+        transform: scale(1.05) translateY(-1px);
+    }
+
+    .footer-logo {
+        height: 65px;
+        max-width: 260px;
+        min-width: 170px;
+    }
+
+    .footer-logo:hover {
+        transform: scale(1.03) translateY(-2px);
     }
 
     .hero-title {
@@ -1634,6 +1760,24 @@ main {
         padding: 1.4rem;
     }
 
+    .navbar-logo {
+        height: 60px;
+        max-width: 240px;
+        min-width: 160px;
+    }
+
+    .navbar-scrolled .navbar-logo {
+        height: 50px;
+        max-width: 200px;
+        min-width: 140px;
+    }
+
+    .footer-logo {
+        height: 60px;
+        max-width: 240px;
+        min-width: 160px;
+    }
+
     .partner-logo {
         height: 72px;
     }
@@ -1677,9 +1821,42 @@ main {
         text-align: center;
     }
 
+    .footer-logo {
+        margin: 0 auto 1rem;
+    }
+
     .footer .social-links a {
         margin-bottom: 0.5rem;
     }
+}
+
+/* Логотипнинг яхши кўриниши учун қўшимча стиллар */
+.navbar-logo,
+.footer-logo {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Логотипнинг юкланиш анимацияси */
+@keyframes logoFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.navbar-logo {
+    animation: logoFadeIn 0.6s ease-out;
+}
+
+.footer-logo {
+    animation: logoFadeIn 0.8s ease-out 0.2s both;
 }
 
 /* Фоллбэк иконок (поддержка существующей логики) */

@@ -6,8 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a162d">
     <title>{% block title %}Isomer Oil - Нефтеперерабатывающий завод{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/logo.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/logo.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/logo.png' %}">
+    <link rel="shortcut icon" href="{% static 'images/logo.png' %}">
+    
     {% static 'images/neft-platforma.png' as default_meta_image_path %}
-    {% with site_origin=request.scheme|add:'://'|add:request.get_host canonical_url=site_origin|add:request.path default_image=site_origin|add:default_meta_image_path site_name='Isomer Oil' %}
+    {% static 'images/logo.png' as logo_path %}
+    {% with site_origin=request.scheme|add:'://'|add:request.get_host canonical_url=site_origin|add:request.path default_image=site_origin|add:default_meta_image_path logo_url=site_origin|add:logo_path site_name='Isomer Oil' %}
     {% block seo_meta %}
     <meta name="description" content="Isomer Oil — ведущий нефтеперерабатывающий завод Узбекистана. Производим и поставляем качественные нефтепродукты, обеспечиваем надежное сотрудничество и быструю логистику.">
     <meta name="keywords" content="Isomer Oil, нефтепродукты Узбекистан, нефтеперерабатывающий завод, оптовые поставки топлива, партнеры нефть">
@@ -33,7 +41,7 @@
       "@type": "Organization",
       "name": "{{ site_name }}",
       "url": "{{ site_origin }}",
-      "logo": "{{ default_image }}",
+      "logo": "{{ logo_url }}",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Buxoro viloyati, Kogon shahar, Xoʻjabargi MFY, Amirobod ko'chasi, 91-b-uy",
@@ -75,8 +83,11 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="{% url 'blog:home' %}">
-                <i class="fas fa-industry me-2"></i>
-                <strong>ISOMER OIL</strong>
+                <img src="{% static 'images/logo.png' %}" alt="ISOMER OIL" class="navbar-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="navbar-logo-text" style="display: none; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-industry"></i>
+                    <strong>ISOMER OIL</strong>
+                </span>
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -136,10 +147,13 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6 mb-4">
-                    <h5 class="text-white mb-3">
-                        <i class="fas fa-industry me-2"></i>
-                        ISOMER OIL
-                    </h5>
+                    <div class="mb-3">
+                        <img src="{% static 'images/logo.png' %}" alt="ISOMER OIL" class="footer-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="footer-logo-text" style="display: none; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-industry"></i>
+                            <h5 class="text-white mb-0">ISOMER OIL</h5>
+                        </div>
+                    </div>
                     <p class="text-light">
                         Ведущий нефтеперерабатывающий завод, специализирующийся на производстве высококачественных нефтепродуктов.
                     </p>
