@@ -20,6 +20,8 @@
     </div>
 </section>
 
+{% include 'partials/oil_ribbon.html' %}
+
 <!-- Partners Section -->
 <section class="section">
     <div class="container">
@@ -27,12 +29,12 @@
             {% for partner in partners %}
             <div class="col-lg-4 col-md-6">
                 <div class="card partner-card h-100 text-center">
-                    <div class="card-body">
+                    <div class="card-body p-4">
                         {% if partner.logo %}
                         <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo mb-3">
                         {% else %}
                         <div class="partner-logo mb-3 d-flex align-items-center justify-content-center">
-                            <i class="fas fa-building fa-3x text-muted"></i>
+                            <i class="fas fa-building fa-2x text-muted"></i>
                         </div>
                         {% endif %}
                         <h5 class="card-title">{{ partner.name }}</h5>
@@ -40,21 +42,21 @@
                         
                         <div class="partner-info d-flex flex-column gap-2 mt-3">
                             {% if partner.website %}
-                            <a href="{{ partner.website }}" target="_blank" class="btn btn-outline-primary btn-sm mb-2">
+                            <a href="{{ partner.website }}" target="_blank" class="btn btn-outline-primary btn-sm">
                                 <i class="fas fa-globe me-1"></i>
                                 Веб-сайт
                             </a>
                             {% endif %}
                             
                             {% if partner.email %}
-                            <a href="mailto:{{ partner.email }}" class="btn btn-outline-secondary btn-sm mb-2">
+                            <a href="mailto:{{ partner.email }}" class="btn btn-outline-primary btn-sm">
                                 <i class="fas fa-envelope me-1"></i>
                                 Email
                             </a>
                             {% endif %}
                             
                             {% if partner.phone %}
-                            <a href="tel:{{ partner.phone }}" class="btn btn-outline-success btn-sm mb-2">
+                            <a href="tel:{{ partner.phone }}" class="btn btn-outline-primary btn-sm">
                                 <i class="fas fa-phone me-1"></i>
                                 Телефон
                             </a>
@@ -63,7 +65,7 @@
                         
                         {% if partner.address %}
                         <small class="text-muted d-inline-flex align-items-center gap-2 mt-3">
-                            <i class="fas fa-map-marker-alt me-1"></i>
+                            <i class="fas fa-map-marker-alt"></i>
                             {{ partner.address }}
                         </small>
                         {% endif %}
@@ -228,7 +230,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="section" style="background: var(--gradient-primary);">
+<section class="section home-cta-band">
     <div class="container">
         <div class="row text-center">
             <div class="col-lg-8 mx-auto">

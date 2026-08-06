@@ -33,67 +33,245 @@
     </script>
 {% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cinematic-home.css' %}">
+{% endblock %}
+
+{% block body_class %}cine-home{% endblock %}
+
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="hero-decor">
-        <span class="hero-grid"></span>
-        <span class="hero-orb hero-orb--primary" data-parallax="18"></span>
-        <span class="hero-orb hero-orb--secondary" data-parallax="12"></span>
-        <span class="hero-orb hero-orb--accent" data-parallax="24"></span>
-        <span class="hero-particles"></span>
-    </div>
-    <div class="container position-relative">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <div class="hero-content" data-animate="fade-up" data-delay="0.05s">
-                    <span class="highlight-badge mb-3 animate-text" data-animate="fade-up" data-delay="0.1s">
-                        <i class="fas fa-bolt"></i>
-                        Энергия будущего
-                    </span>
-                    <h1 class="hero-title animate-text" data-animate="scale" data-delay="0.18s">
-                        ISOMER OIL
-                    </h1>
-                    <p class="hero-subtitle" data-animate="fade-up" data-delay="0.22s">
-                        Ведущий нефтеперерабатывающий завод Узбекистана, специализирующийся на производстве высококачественных нефтепродуктов для современной промышленности.
-                    </p>
-                    <div class="hero-buttons" data-animate="fade-up" data-delay="0.3s">
-                        <a href="{% url 'products:product_list' %}" class="btn btn-primary">
-                            <i class="fas fa-gas-pump me-2"></i>
-                            Наши продукты
-                        </a>
-                        <a href="{% url 'contact:contact' %}" class="btn btn-outline-light">
-                            <i class="fas fa-phone me-2"></i>
-                            Связаться с нами
-                        </a>
-                    </div>
-                </div>
+<!-- Cinematic factory entrance -->
+<section class="cinematic-hero cinematic-hero--sunset" id="cinematic-hero" aria-label="Isomer Oil — вход на завод">
+    <div class="cine-stage">
+        <div class="cine-bg" aria-hidden="true">
+            <img
+                class="cine-bg-img"
+                src="{% static 'images/refinery-sunset-hero.jpg' %}"
+                alt=""
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <div class="cine-grade"></div>
+            <div class="cine-vignette"></div>
+        </div>
+
+        <div class="cine-gates" aria-hidden="true">
+            <div class="cine-gate-bar"></div>
+            <div class="cine-gate cine-gate--left">
+                <svg viewBox="0 0 420 900" preserveAspectRatio="none" class="cine-gate-svg">
+                    <defs>
+                        <linearGradient id="gateSteelL" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#3a4658"/>
+                            <stop offset="45%" stop-color="#5a6a80"/>
+                            <stop offset="100%" stop-color="#2a3444"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="420" height="900" fill="url(#gateSteelL)"/>
+                    <g stroke="#9aabbf" stroke-width="3" fill="none" opacity="0.9">
+                        <path d="M40 40 H380 V860 H40 Z"/>
+                        <path d="M70 90 H350 V200 H70 Z"/>
+                        <path d="M70 240 H350 V820 H70 Z"/>
+                        <line x1="140" y1="90" x2="140" y2="820"/>
+                        <line x1="210" y1="90" x2="210" y2="820"/>
+                        <line x1="280" y1="90" x2="280" y2="820"/>
+                        <line x1="70" y1="340" x2="350" y2="340"/>
+                        <line x1="70" y1="440" x2="350" y2="440"/>
+                        <line x1="70" y1="540" x2="350" y2="540"/>
+                        <line x1="70" y1="640" x2="350" y2="640"/>
+                        <line x1="70" y1="740" x2="350" y2="740"/>
+                    </g>
+                    <rect x="18" y="360" width="28" height="120" rx="4" fill="#d4a12a" opacity="0.7"/>
+                    <circle cx="390" cy="420" r="14" fill="#1a2230" stroke="#d4a12a" stroke-width="3"/>
+                </svg>
             </div>
-            <div class="col-lg-6">
-                <div class="hero-image oil-drop" data-animate="fade-left" data-delay="0.32s" data-parallax="16">
-                    <img src="{% static 'images/neft-platforma.png' %}" alt="Нефтепереработка" class="img-fluid">
-                </div>
+            <div class="cine-gate cine-gate--right">
+                <svg viewBox="0 0 420 900" preserveAspectRatio="none" class="cine-gate-svg">
+                    <defs>
+                        <linearGradient id="gateSteelR" x1="1" y1="0" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#3a4658"/>
+                            <stop offset="45%" stop-color="#5a6a80"/>
+                            <stop offset="100%" stop-color="#2a3444"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="420" height="900" fill="url(#gateSteelR)"/>
+                    <g stroke="#9aabbf" stroke-width="3" fill="none" opacity="0.9">
+                        <path d="M40 40 H380 V860 H40 Z"/>
+                        <path d="M70 90 H350 V200 H70 Z"/>
+                        <path d="M70 240 H350 V820 H70 Z"/>
+                        <line x1="140" y1="90" x2="140" y2="820"/>
+                        <line x1="210" y1="90" x2="210" y2="820"/>
+                        <line x1="280" y1="90" x2="280" y2="820"/>
+                        <line x1="70" y1="340" x2="350" y2="340"/>
+                        <line x1="70" y1="440" x2="350" y2="440"/>
+                        <line x1="70" y1="540" x2="350" y2="540"/>
+                        <line x1="70" y1="640" x2="350" y2="640"/>
+                        <line x1="70" y1="740" x2="350" y2="740"/>
+                    </g>
+                    <rect x="374" y="360" width="28" height="120" rx="4" fill="#d4a12a" opacity="0.7"/>
+                    <circle cx="30" cy="420" r="14" fill="#1a2230" stroke="#d4a12a" stroke-width="3"/>
+                </svg>
             </div>
         </div>
-    </div>
-    <div class="hero-scroll-indicator" data-animate="fade-up" data-delay="0.38s">
-        <span class="indicator-dot"></span>
-        <span class="indicator-line"></span>
-        <span class="indicator-label">Прокрутите вниз</span>
+
+        <div class="cine-fog" aria-hidden="true"></div>
+        <div class="cine-blackout" aria-hidden="true"></div>
+
+        <div class="cine-content">
+            <h1 class="cine-brand">
+                <span class="cine-brand-line">ISOMER</span>
+                <span class="cine-brand-line cine-brand-line--accent">OIL</span>
+            </h1>
+            <p class="cine-tagline">
+                От ворот завода до АЗС — полный путь топлива.
+            </p>
+            <div class="cine-cta">
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-cine">
+                    Наши продукты
+                </a>
+                <a href="{% url 'contact:contact' %}" class="btn btn-outline-day btn-cine">
+                    Связаться
+                </a>
+            </div>
+        </div>
+
+        <button type="button" class="cine-skip" id="cine-skip" hidden>
+            Пропустить
+        </button>
+
+        <a href="#plant-story" class="cine-scroll" aria-label="Перейти к производственному циклу">
+            <span class="cine-scroll-dot"></span>
+            <span class="cine-scroll-line"></span>
+            <span class="cine-scroll-label">Узнать больше</span>
+        </a>
     </div>
 </section>
 
-<div class="section-separator section-separator--light" aria-hidden="true">
+<!-- Scroll-cinema: 6 realistic process shots -->
+<section class="oil-film oil-film--immerse" id="plant-story" aria-label="Isomer Oil — внутри процесса">
+    <div class="oil-film-pin">
+        <div class="oil-film-stage" id="oil-film-stage">
+            <div class="oil-film-focus" aria-hidden="true"></div>
+
+            <div class="oil-film-shots" aria-hidden="true">
+                <article class="oil-film-shot is-active" data-film-shot="0">
+                    <div class="oil-film-plate" data-kenburns="dolly">
+                        <video class="oil-film-video" muted playsinline preload="auto" poster="{% static 'images/film/film-01-intake.jpg' %}">
+                            <source src="{% static 'videos/film/film-01-intake.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+                <article class="oil-film-shot" data-film-shot="1">
+                    <div class="oil-film-plate" data-kenburns="rise">
+                        <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-02-refine.jpg' %}">
+                            <source src="{% static 'videos/film/film-02-refine.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+                <article class="oil-film-shot" data-film-shot="2">
+                    <div class="oil-film-plate" data-kenburns="dolly">
+                        <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-03-reservoir.jpg' %}">
+                            <source src="{% static 'videos/film/film-03-reservoir.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+                <article class="oil-film-shot" data-film-shot="3">
+                    <div class="oil-film-plate" data-kenburns="lean">
+                        <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-04-loading.jpg' %}">
+                            <source src="{% static 'videos/film/film-04-loading.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+                <article class="oil-film-shot" data-film-shot="4">
+                    <div class="oil-film-plate" data-kenburns="rush">
+                        <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-05-highway.jpg' %}">
+                            <source src="{% static 'videos/film/film-05-highway.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+                <article class="oil-film-shot" data-film-shot="5">
+                    <div class="oil-film-plate" data-kenburns="arrive">
+                        <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-06-station.jpg' %}">
+                            <source src="{% static 'videos/film/film-06-station.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="oil-film-grade"></div>
+                </article>
+            </div>
+
+            <div class="oil-film-vignette" aria-hidden="true"></div>
+
+            <div class="oil-film-hud">
+                <p class="oil-film-reel"><span id="oil-film-num">01</span> / 06</p>
+                <div class="oil-film-hud-right">
+                    <p class="oil-film-phase" id="oil-film-phase">Вы у приёмного узла</p>
+                    <button type="button" class="oil-film-sound" id="oil-film-sound" aria-pressed="false" title="Звук">
+                        <span class="oil-film-sound-icon" aria-hidden="true"></span>
+                        <span class="oil-film-sound-label">Звук</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="oil-film-process" aria-hidden="true">
+                <ol class="oil-film-beats" id="oil-film-beats">
+                    <li data-film-beat="0" class="is-active"><span>01</span> Сырьё</li>
+                    <li data-film-beat="1"><span>02</span> Переработка</li>
+                    <li data-film-beat="2"><span>03</span> Резервуар</li>
+                    <li data-film-beat="3"><span>04</span> Налив</li>
+                    <li data-film-beat="4"><span>05</span> Доставка</li>
+                    <li data-film-beat="5"><span>06</span> АЗС</li>
+                </ol>
+            </div>
+
+            <div class="oil-film-titlecard" id="oil-film-copy">
+                <p class="oil-film-eyebrow" id="oil-film-eyebrow">Шаг 01 · Приём</p>
+                <h2 class="oil-film-title" id="oil-film-title">Вы у приёмного узла</h2>
+                <p class="oil-film-line" id="oil-film-line">
+                    Перед вами коллектор: нефть уже в трубах. Давление, объём и качество снимаются здесь — до входа в цех.
+                </p>
+                <ul class="oil-film-facts" id="oil-film-facts">
+                    <li>Контроль объёма</li>
+                    <li>Проба качества</li>
+                    <li>Подача в цех</li>
+                </ul>
+            </div>
+
+            <div class="oil-film-progress" aria-hidden="true">
+                <div class="oil-film-progress-bar" id="oil-film-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="oil-film-scrub" aria-hidden="true">
+        <div class="oil-film-scrub-slot"></div>
+        <div class="oil-film-scrub-slot"></div>
+        <div class="oil-film-scrub-slot"></div>
+        <div class="oil-film-scrub-slot"></div>
+        <div class="oil-film-scrub-slot"></div>
+        <div class="oil-film-scrub-slot"></div>
+    </div>
+</section>
+
+<div class="section-separator section-separator--story" aria-hidden="true">
     <svg viewBox="0 0 1440 120" preserveAspectRatio="none" role="presentation">
-        <path d="M0,52 C180,100 360,24 540,46 C720,68 900,12 1080,40 C1260,68 1350,36 1440,56 L1440,120 L0,120 Z"></path>
+        <path d="M0,56 C240,100 480,20 720,48 C960,76 1200,18 1440,52 L1440,120 L0,120 Z"></path>
     </svg>
 </div>
 
+{% include 'partials/oil_ribbon.html' %}
+
 <!-- About Section -->
-<section class="section bg-light">
+<section class="section bg-light home-about">
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-6">
+                <p class="oil-kicker" data-animate="fade-up">Нефтепереработка · Узбекистан</p>
                 <h2 class="section-title text-start" data-animate="fade-up">О компании</h2>
                 <p class="section-lead text-start mb-4" data-animate="fade-up" data-delay="0.08s">
                     Создаём энергию будущего, сочетая высокие стандарты производства, устойчивое развитие и заботу об окружающей среде.
@@ -115,43 +293,51 @@
                 {% endif %}
             </div>
             <div class="col-lg-6">
-                <div class="row g-4 row-cols-1 row-cols-sm-2">
-                    <div class="col">
-                        <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up">
-                            <div class="capability-icon">
-                                <i class="fas fa-industry"></i>
-                            </div>
-                            <h4>Современное производство</h4>
-                            <p>Используем передовые технологии и оборудование</p>
-                        </div>
+                <figure class="oil-plant-panel" data-animate="fade-up" data-delay="0.12s">
+                    <img src="{% static 'images/refinery-night-hero.jpg' %}" alt="Производственная площадка Isomer Oil" width="960" height="540" loading="lazy">
+                    <figcaption>
+                        <span class="oil-kicker oil-kicker--on-dark">Площадка</span>
+                        <strong>Isomer Oil · непрерывный цикл переработки</strong>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4 mt-2 mt-lg-4">
+            <div class="col">
+                <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up">
+                    <div class="capability-icon">
+                        <i class="fas fa-industry"></i>
                     </div>
-                    <div class="col">
-                        <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up" data-delay="0.08s">
-                            <div class="capability-icon">
-                                <i class="fas fa-award"></i>
-                            </div>
-                            <h4>Высокое качество</h4>
-                            <p>Соответствие международным стандартам</p>
-                        </div>
+                    <h4>Современное производство</h4>
+                    <p>Используем передовые технологии и оборудование</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up" data-delay="0.08s">
+                    <div class="capability-icon">
+                        <i class="fas fa-award"></i>
                     </div>
-                    <div class="col">
-                        <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up">
-                            <div class="capability-icon">
-                                <i class="fas fa-leaf"></i>
-                            </div>
-                            <h4>Экологичность</h4>
-                            <p>Забота об окружающей среде</p>
-                        </div>
+                    <h4>Высокое качество</h4>
+                    <p>Соответствие международным стандартам</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up">
+                    <div class="capability-icon">
+                        <i class="fas fa-leaf"></i>
                     </div>
-                    <div class="col">
-                        <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up" data-delay="0.08s">
-                            <div class="capability-icon">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <h4>Команда профессионалов</h4>
-                            <p>Опытные специалисты отрасли</p>
-                        </div>
+                    <h4>Экологичность</h4>
+                    <p>Забота об окружающей среде</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up" data-delay="0.08s">
+                    <div class="capability-icon">
+                        <i class="fas fa-users"></i>
                     </div>
+                    <h4>Команда профессионалов</h4>
+                    <p>Опытные специалисты отрасли</p>
                 </div>
             </div>
         </div>
@@ -184,16 +370,16 @@
 {% endif %}
 
 <!-- Products Preview Section -->
-<section class="section bg-light">
+<section class="section bg-light home-products">
     <div class="container">
         <h2 class="section-title" data-animate="fade-up">Наши продукты</h2>
         <p class="section-lead" data-animate="fade-up" data-delay="0.1s">
             Линейка продукции, ориентированная на промышленность, энергетику и транспорт. Каждое решение создано с учётом потребностей вашей отрасли.
         </p>
         {% if featured_products %}
-        <div class="row g-4">
+        <div class="row g-4 products-grid justify-content-center">
             {% for product in featured_products %}
-            <div class="col-lg-3 col-md-6">
+            <div class="col-xl-3 col-lg-4 col-md-6" style="max-width: 340px;">
                 <div class="card product-card interactive-card h-100 animate-delay-sm" data-animate="fade-up" data-delay="0.{{ forloop.counter }}s">
                     {% if product.image %}
                     <img src="{{ product.image.url }}" class="product-image" alt="{{ product.name }}">
@@ -203,7 +389,7 @@
                     </div>
                     {% endif %}
                     <div class="card-body d-flex flex-column gap-3">
-                        <div class="d-flex justify-content-between text-muted small text-uppercase">
+                        <div class="d-flex justify-content-between product-meta text-uppercase">
                             <span>{{ product.category.name }}</span>
                             <strong>{{ product.price|floatformat:0 }} сум</strong>
                         </div>
@@ -224,12 +410,14 @@
             {% endfor %}
         </div>
         {% else %}
-        <div class="alert alert-info shadow-sm text-center d-inline-flex align-items-center px-4 py-3">
-            <i class="fas fa-info-circle me-2"></i>
-            Продукты будут добавлены совсем скоро.
+        <div class="text-center">
+            <div class="alert alert-info shadow-sm d-inline-flex align-items-center px-4 py-3">
+                <i class="fas fa-info-circle me-2"></i>
+                Продукты будут добавлены совсем скоро.
+            </div>
         </div>
         {% endif %}
-        <div class="text-center mt-4">
+        <div class="text-center mt-5">
             <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-lg" data-animate="fade-up" data-delay="0.2s">
                 <i class="fas fa-list me-2"></i>
                 Все продукты
@@ -361,7 +549,7 @@
 </div>
 
 <!-- Real-time Statistics Section -->
-<section class="section" style="background: var(--gradient-primary);">
+<section class="section home-cta-band">
     <div class="container">
         <h2 class="section-title text-white" data-animate="fade-up">Статистика в реальном времени</h2>
         <p class="section-lead text-white-50" data-animate="fade-up" data-delay="0.1s">
@@ -457,7 +645,7 @@
 </div>
 
 <!-- CTA Section -->
-<section class="section" style="background: var(--gradient-primary);">
+<section class="section home-cta-band">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">
@@ -488,5 +676,9 @@
 <button class="scroll-to-top" aria-label="Наверх">
     <i class="fas fa-chevron-up"></i>
 </button>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cinematic-home.js' %}" defer></script>
 {% endblock %}
 

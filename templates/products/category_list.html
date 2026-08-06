@@ -20,26 +20,27 @@
     </div>
 </section>
 
+{% include 'partials/oil_ribbon.html' %}
+
 <!-- Categories Section -->
 <section class="section">
     <div class="container">
         <div class="row g-4">
             {% for category in categories %}
             <div class="col-lg-4 col-md-6">
-                <div class="card h-100 shadow-sm">
+                <div class="card category-tile news-card h-100">
                     {% if category.image %}
-                    <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 240px; object-fit: cover;">
+                    <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 220px; object-fit: cover;">
                     {% else %}
-                    <div class="d-flex align-items-center justify-content-center" style="height: 240px; background: rgba(19, 39, 79, 0.05);">
-                        <i class="fas fa-oil-can fa-4x text-primary"></i>
+                    <div class="d-flex align-items-center justify-content-center" style="height: 220px; background: linear-gradient(145deg, rgba(255,140,60,0.12), rgba(15,30,61,0.06)); border-radius: 20px 20px 0 0;">
+                        <i class="fas fa-oil-can fa-3x" style="color: var(--oil-amber);"></i>
                     </div>
                     {% endif %}
                     <div class="card-body d-flex flex-column">
-                        <span class="text-muted text-uppercase small">Категория</span>
+                        <span class="news-meta">Категория</span>
                         <h5 class="card-title mt-2">{{ category.name }}</h5>
                         <p class="card-text flex-grow-1">{{ category.description|truncatewords:20 }}</p>
                         <a href="{% url 'products:product_list_by_category' category.slug %}" class="btn btn-outline-primary mt-3 align-self-start">
-                            <i class="fas fa-arrow-right me-2"></i>
                             Смотреть продукты
                         </a>
                     </div>
@@ -58,7 +59,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="section" style="background: var(--gradient-primary);">
+<section class="section home-cta-band">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">

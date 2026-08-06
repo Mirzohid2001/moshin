@@ -117,9 +117,10 @@ img {
     left: 0;
     width: 100%;
     z-index: 100;
-    padding: 0.5rem 0;
-    background: rgba(13, 31, 60, 0.55);
-    backdrop-filter: blur(22px);
+    padding: 0.55rem 0;
+    background: rgba(10, 16, 28, 0.42);
+    backdrop-filter: blur(22px) saturate(1.35);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: var(--transition-base);
 }
@@ -189,35 +190,34 @@ img {
 }
 
 .navbar-logo {
-    height: 85px;
+    height: 58px;
     width: auto;
-    max-width: 320px;
-    min-width: 200px;
+    max-width: 220px;
+    min-width: 0;
     object-fit: contain;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+    transition: height 0.3s ease, opacity 0.3s ease;
+    filter: none;
     display: block;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    will-change: transform, filter;
+    image-rendering: auto;
 }
 
 .navbar-brand:hover .navbar-logo {
-    transform: scale(1.08) translateY(-1px);
-    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.25));
+    transform: none;
+    filter: none;
+    opacity: 0.92;
 }
 
 .navbar-scrolled .navbar-logo {
-    height: 60px;
-    max-width: 240px;
-    min-width: 160px;
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1));
-    transition: all 0.3s ease;
+    height: 46px;
+    max-width: 180px;
+    min-width: 0;
+    filter: none;
+    transition: height 0.3s ease, opacity 0.3s ease;
 }
 
 .navbar-scrolled .navbar-brand:hover .navbar-logo {
-    transform: scale(1.06) translateY(-1px);
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.2));
+    transform: none;
+    filter: none;
 }
 
 .navbar-nav .nav-link {
@@ -268,34 +268,34 @@ img {
 }
 
 .navbar-scrolled {
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom-color: rgba(19, 39, 79, 0.08);
-    box-shadow: var(--shadow-xs);
+    background: rgba(10, 16, 28, 0.78);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
 }
 
 .navbar-scrolled .nav-link {
-    color: var(--text-secondary) !important;
+    color: rgba(255, 248, 240, 0.78) !important;
 }
 
 .navbar-scrolled .nav-link:hover,
 .navbar-scrolled .nav-link:focus {
-    color: var(--brand-primary) !important;
+    color: #fff8f0 !important;
 }
 
 .navbar-scrolled .navbar-brand {
-    color: var(--brand-primary) !important;
+    color: #fff8f0 !important;
 }
 
 .navbar-scrolled .navbar-brand i {
-    color: var(--brand-primary);
+    color: var(--brand-secondary);
 }
 
 .navbar-scrolled .navbar-toggler-icon {
-    filter: invert(0);
+    filter: invert(1);
 }
 
 main {
-    padding-top: 95px;
+    padding-top: 78px;
 }
 
 /* Сообщения */
@@ -1635,19 +1635,19 @@ main {
     }
 
     .navbar-logo {
-        height: 65px;
-        max-width: 260px;
-        min-width: 170px;
+        height: 46px;
+        max-width: 170px;
+        min-width: 0;
     }
 
     .navbar-scrolled .navbar-logo {
-        height: 55px;
-        max-width: 220px;
-        min-width: 150px;
+        height: 40px;
+        max-width: 150px;
+        min-width: 0;
     }
 
     .navbar-brand:hover .navbar-logo {
-        transform: scale(1.05) translateY(-1px);
+        transform: none;
     }
 
     .footer-logo {
@@ -1761,15 +1761,15 @@ main {
     }
 
     .navbar-logo {
-        height: 60px;
-        max-width: 240px;
-        min-width: 160px;
+        height: 44px;
+        max-width: 160px;
+        min-width: 0;
     }
 
     .navbar-scrolled .navbar-logo {
-        height: 50px;
-        max-width: 200px;
-        min-width: 140px;
+        height: 38px;
+        max-width: 140px;
+        min-width: 0;
     }
 
     .footer-logo {

@@ -20,12 +20,15 @@
     </div>
 </section>
 
+{% include 'partials/oil_ribbon.html' %}
+
 <!-- Contact Section -->
 <section class="section">
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-7">
                 <div class="product-info-card p-4 p-lg-5">
+                    <p class="oil-kicker">Форма связи</p>
                     <h2 class="mb-4">Отправить сообщение</h2>
                     <form method="post" class="row g-3">
                         {% csrf_token %}
@@ -75,7 +78,7 @@
             </div>
 
             <div class="col-lg-5">
-                <div class="d-flex flex-column gap-4">
+                <div class="d-flex flex-column gap-4 contact-aside-card">
                     {% if contact_info %}
                     <div class="card">
                         <div class="card-body">

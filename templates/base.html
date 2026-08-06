@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a162d">
+    <meta name="theme-color" content="#0f1e3d">
     <title>{% block title %}Isomer Oil - Нефтеперерабатывающий завод{% endblock %}</title>
     
     <!-- Favicon -->
@@ -72,15 +72,16 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site-rest.css' %}">
     
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar--isomer">
         <div class="container">
             <a class="navbar-brand" href="{% url 'blog:home' %}">
                 <img src="{% static 'images/logo.png' %}" alt="ISOMER OIL" class="navbar-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -89,13 +90,13 @@
                     <strong>ISOMER OIL</strong>
                 </span>
             </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'blog:home' %}">Главная</a>
                     </li>
@@ -115,9 +116,9 @@
                         <a class="nav-link" href="{% url 'contact:contact' %}">Контакты</a>
                     </li>
                     <li class="nav-item ms-lg-3">
-                        <a class="btn btn-primary" href="{% url 'contact:contact' %}">
-                            <i class="fas fa-paper-plane me-2"></i>
-                            Связаться
+                        <a class="navbar-cta" href="{% url 'contact:contact' %}">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            <span>Связаться</span>
                         </a>
                     </li>
                 </ul>

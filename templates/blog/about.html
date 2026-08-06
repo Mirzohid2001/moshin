@@ -20,14 +20,17 @@
     </div>
 </section>
 
+{% include 'partials/oil_ribbon.html' %}
+
 <!-- About Content Section -->
 <section class="section">
     <div class="container">
         <div class="row g-5 align-items-start">
             <div class="col-lg-8">
-                <div class="card border-0 shadow-sm mb-4">
-                    <div class="card-body p-4 p-lg-5">
+                <div class="product-info-card mb-4">
+                    <div class="p-4 p-lg-5">
                         {% if company_info %}
+                        <p class="oil-kicker">О компании</p>
                         <h2 class="mb-4">{{ company_info.title }}</h2>
                         {% if company_info.image %}
                         <img src="{{ company_info.image.url }}" alt="{{ company_info.title }}" class="img-fluid mb-4">
@@ -36,6 +39,7 @@
                             {{ company_info.content|linebreaks }}
                         </div>
                         {% else %}
+                        <p class="oil-kicker">О компании</p>
                         <h2 class="mb-4">Isomer Oil — ваш стратегический партнёр</h2>
                         <p class="lead mb-4">
                             Isomer Oil является ведущим нефтеперерабатывающим предприятием Узбекистана, специализирующимся на производстве высококачественных нефтепродуктов для современной промышленности.
@@ -76,7 +80,7 @@
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="card mb-4">
+                <div class="card sidebar-card mb-4">
                     <div class="card-body">
                         <h5 class="card-title">
                             <i class="fas fa-chart-line me-2 text-warning"></i>
@@ -218,7 +222,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="section" style="background: var(--gradient-primary);">
+<section class="section home-cta-band">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">
