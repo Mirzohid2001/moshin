@@ -283,14 +283,11 @@ body.cine-home .section.bg-light {
 }
 
 body.cine-home .section.bg-light .section-title,
-body.cine-home .section.bg-light .section-lead,
-body.cine-home .home-about .lead,
-body.cine-home .home-about h3 {
+body.cine-home .section.bg-light .section-lead {
     color: #fff8f0 !important;
 }
 
-body.cine-home .section.bg-light .section-lead,
-body.cine-home .home-about .lead {
+body.cine-home .section.bg-light .section-lead {
     color: rgba(255, 244, 230, 0.72) !important;
 }
 
@@ -303,6 +300,17 @@ body.cine-home .capability-item {
 
 body.cine-home .capability-item h4 {
     color: #fff8f0;
+}
+
+/* About text band is light — don't force cream text there */
+body.cine-home .home-about-below .capability-item {
+    background: #fff;
+    border-color: rgba(15, 30, 61, 0.08);
+    color: rgba(15, 30, 61, 0.78);
+}
+
+body.cine-home .home-about-below .capability-item h4 {
+    color: #0f1e3d;
 }
 
 body.cine-home .oil-kicker {

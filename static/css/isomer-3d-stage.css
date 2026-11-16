@@ -159,12 +159,11 @@
 
 .home-about--cine {
     background: #0a0e14;
-    color: #fff8f0;
-    padding: 0 0 4rem;
+    padding: 0 0 0;
 }
 
 .home-about--cine .i3d-stage {
-    margin: 0 0 2.5rem;
+    margin: 0;
 }
 
 .home-about--cine .i3d-stage-pin {
@@ -172,13 +171,40 @@
     min-height: 480px;
 }
 
+/* Text band under 3D — light surface, dark type (readable) */
+.home-about-below {
+    background:
+        radial-gradient(ellipse 60% 40% at 0% 0%, rgba(255, 140, 50, 0.06) 0%, transparent 55%),
+        #f7f4ef;
+    color: #1a2230;
+    padding: 2.75rem 0 4rem;
+}
+
 .home-about-below .lead,
 .home-about-below h3 {
-    color: #fff8f0;
+    color: #0f1e3d !important;
 }
 
 .home-about-below .lead {
-    color: rgba(255, 244, 230, 0.78);
+    color: rgba(15, 30, 61, 0.78) !important;
+}
+
+.home-about-below .oil-kicker {
+    color: #c45e12 !important;
+}
+
+.home-about-below .capability-item {
+    background: #fff !important;
+    border: 1px solid rgba(15, 30, 61, 0.08) !important;
+    color: rgba(15, 30, 61, 0.78) !important;
+}
+
+.home-about-below .capability-item h4 {
+    color: #0f1e3d !important;
+}
+
+.home-about-below .capability-item p {
+    color: rgba(15, 30, 61, 0.7) !important;
 }
 
 .home-products .i3d-stage-pin {
