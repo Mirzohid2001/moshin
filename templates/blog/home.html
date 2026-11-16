@@ -35,6 +35,9 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/cinematic-home.css' %}">
+<link rel="stylesheet" href="{% static 'css/oil-oryzo.css' %}">
+<link rel="stylesheet" href="{% static 'css/fuel-product.css' %}">
+<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=5">
 {% endblock %}
 
 {% block body_class %}cine-home{% endblock %}
@@ -140,12 +143,56 @@
             Пропустить
         </button>
 
-        <a href="#plant-story" class="cine-scroll" aria-label="Перейти к производственному циклу">
+        <a href="#fuel-product" class="cine-scroll" aria-label="Перейти к 3D продукту">
             <span class="cine-scroll-dot"></span>
             <span class="cine-scroll-line"></span>
             <span class="cine-scroll-label">Узнать больше</span>
         </a>
     </div>
+</section>
+
+<!-- Oryzo-style 3D product path: pipe → plant → tank → load → truck → pump -->
+<section class="fuel-product" id="fuel-product" aria-label="Isomer Oil — путь топлива в 3D">
+    <div class="fuel-product-pin">
+        <canvas id="fuel-product-canvas" class="fuel-product-canvas" aria-hidden="true"></canvas>
+        <div class="fuel-product-grade" aria-hidden="true"></div>
+
+        <div class="fuel-product-hud">
+            <p class="fuel-product-reel"><span id="fuel-product-num">01</span> / 06</p>
+            <ol class="fuel-product-beats" id="fuel-product-beats">
+                <li data-fuel-beat="0" class="is-active"><span>01</span> Сырьё</li>
+                <li data-fuel-beat="1"><span>02</span> Переработка</li>
+                <li data-fuel-beat="2"><span>03</span> Резервуар</li>
+                <li data-fuel-beat="3"><span>04</span> Налив</li>
+                <li data-fuel-beat="4"><span>05</span> Доставка</li>
+                <li data-fuel-beat="5"><span>06</span> АЗС</li>
+            </ol>
+        </div>
+
+        <div class="fuel-product-ui">
+            <p class="fuel-product-eyebrow" id="fuel-product-eyebrow">ШАГ 01 · ПРИЁМ</p>
+            <h2 class="fuel-product-title" id="fuel-product-title">
+                Сырьё входит в систему
+            </h2>
+            <p class="fuel-product-line" id="fuel-product-line">
+                Наведите курсор — поверните. Скролл — следующий узел пути топлива.
+            </p>
+            <p class="fuel-product-hint">
+                <span class="fuel-product-hint-dot"></span>
+                Попробуйте навести курсор
+            </p>
+            <ul class="fuel-product-facts" id="fuel-product-facts">
+                <li>Клапан</li>
+                <li>Давление</li>
+                <li>Поток</li>
+            </ul>
+        </div>
+
+        <div class="fuel-product-progress" aria-hidden="true">
+            <div class="fuel-product-progress-bar" id="fuel-product-progress-bar"></div>
+        </div>
+    </div>
+    <div class="fuel-product-spacer" aria-hidden="true"></div>
 </section>
 
 <!-- Scroll-cinema: 6 realistic process shots -->
@@ -266,76 +313,52 @@
 
 {% include 'partials/oil_ribbon.html' %}
 
-<!-- About Section -->
-<section class="section bg-light home-about">
-    <div class="container">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-6">
+<!-- About Section — cinematic 3D plant -->
+<section class="home-about home-about--cine" id="home-about">
+    {% include 'partials/isomer_3d_stage.html' with scene='plant' eyebrow='О КОМПАНИИ · 3D' title='Колонна. Факел. Цикл.' line='Интерактивная площадка Isomer Oil — потяните, чтобы осмотреть переработку в объёме.' hint='Тяните · вращайте' %}
+    <div class="container home-about-below">
+        <div class="row g-4 align-items-end mb-4">
+            <div class="col-lg-7">
                 <p class="oil-kicker" data-animate="fade-up">Нефтепереработка · Узбекистан</p>
-                <h2 class="section-title text-start" data-animate="fade-up">О компании</h2>
-                <p class="section-lead text-start mb-4" data-animate="fade-up" data-delay="0.08s">
-                    Создаём энергию будущего, сочетая высокие стандарты производства, устойчивое развитие и заботу об окружающей среде.
-                </p>
                 {% if company_info %}
-                <h3 class="mb-3" data-animate="fade-up" data-delay="0.12s">{{ company_info.title }}</h3>
-                <p class="lead" data-animate="fade-up" data-delay="0.18s">{{ company_info.content|truncatewords:50 }}</p>
-                <a href="{% url 'blog:about' %}" class="btn btn-primary" data-animate="fade-up" data-delay="0.25s">
-                    Узнать больше
-                </a>
+                <h3 class="mb-3" data-animate="fade-up" data-delay="0.08s">{{ company_info.title }}</h3>
+                <p class="lead mb-0" data-animate="fade-up" data-delay="0.12s">{{ company_info.content|truncatewords:40 }}</p>
                 {% else %}
-                <h3 class="mb-3" data-animate="fade-up" data-delay="0.12s">Isomer Oil - ваш надежный партнёр</h3>
-                <p class="lead mb-4" data-animate="fade-up" data-delay="0.18s">
-                    Мы являемся ведущим нефтеперерабатывающим предприятием, специализирующимся на производстве высококачественных нефтепродуктов. Наша миссия - обеспечить энергетическую безопасность и устойчивое развитие региона.
+                <h3 class="mb-3" data-animate="fade-up" data-delay="0.08s">Isomer Oil — ваш надёжный партнёр</h3>
+                <p class="lead mb-0" data-animate="fade-up" data-delay="0.12s">
+                    Ведущее нефтеперерабатывающее предприятие: стандарты, устойчивость и энергия региона.
                 </p>
-                <a href="{% url 'blog:about' %}" class="btn btn-primary" data-animate="fade-up" data-delay="0.25s">
-                    Узнать больше
-                </a>
                 {% endif %}
             </div>
-            <div class="col-lg-6">
-                <figure class="oil-plant-panel" data-animate="fade-up" data-delay="0.12s">
-                    <img src="{% static 'images/refinery-night-hero.jpg' %}" alt="Производственная площадка Isomer Oil" width="960" height="540" loading="lazy">
-                    <figcaption>
-                        <span class="oil-kicker oil-kicker--on-dark">Площадка</span>
-                        <strong>Isomer Oil · непрерывный цикл переработки</strong>
-                    </figcaption>
-                </figure>
+            <div class="col-lg-5 text-lg-end" data-animate="fade-up" data-delay="0.16s">
+                <a href="{% url 'blog:about' %}" class="btn btn-primary btn-lg">Узнать больше</a>
             </div>
         </div>
-
-        <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4 mt-2 mt-lg-4">
+        <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4">
             <div class="col">
-                <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up">
-                    <div class="capability-icon">
-                        <i class="fas fa-industry"></i>
-                    </div>
+                <div class="capability-item interactive-card h-100" data-animate="fade-up">
+                    <div class="capability-icon"><i class="fas fa-industry"></i></div>
                     <h4>Современное производство</h4>
-                    <p>Используем передовые технологии и оборудование</p>
+                    <p>Передовые технологии и оборудование</p>
                 </div>
             </div>
             <div class="col">
-                <div class="capability-item interactive-card h-100 animate-delay-sm" data-animate="fade-up" data-delay="0.08s">
-                    <div class="capability-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
+                <div class="capability-item interactive-card h-100" data-animate="fade-up" data-delay="0.06s">
+                    <div class="capability-icon"><i class="fas fa-award"></i></div>
                     <h4>Высокое качество</h4>
-                    <p>Соответствие международным стандартам</p>
+                    <p>Международные стандарты</p>
                 </div>
             </div>
             <div class="col">
-                <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up">
-                    <div class="capability-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
+                <div class="capability-item interactive-card h-100" data-animate="fade-up" data-delay="0.1s">
+                    <div class="capability-icon"><i class="fas fa-leaf"></i></div>
                     <h4>Экологичность</h4>
                     <p>Забота об окружающей среде</p>
                 </div>
             </div>
             <div class="col">
-                <div class="capability-item interactive-card h-100 animate-delay-md" data-animate="fade-up" data-delay="0.08s">
-                    <div class="capability-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
+                <div class="capability-item interactive-card h-100" data-animate="fade-up" data-delay="0.14s">
+                    <div class="capability-icon"><i class="fas fa-users"></i></div>
                     <h4>Команда профессионалов</h4>
                     <p>Опытные специалисты отрасли</p>
                 </div>
@@ -370,12 +393,17 @@
 {% endif %}
 
 <!-- Products Preview Section -->
-<section class="section bg-light home-products">
+<section class="section bg-light home-products" id="home-products">
     <div class="container">
         <h2 class="section-title" data-animate="fade-up">Наши продукты</h2>
         <p class="section-lead" data-animate="fade-up" data-delay="0.1s">
             Линейка продукции, ориентированная на промышленность, энергетику и транспорт. Каждое решение создано с учётом потребностей вашей отрасли.
         </p>
+    </div>
+
+    {% include 'partials/isomer_3d_stage.html' with scene='nozzle' eyebrow='ПРОДУКТ · 3D' title='Пистолет. Шланг. Поток.' line='Тот же объект, что в пути топлива — потяните, затем выберите продукт ниже.' hint='Тяните · вращайте' %}
+
+    <div class="container home-products-catalog">
         {% if featured_products %}
         <div class="row g-4 products-grid justify-content-center">
             {% for product in featured_products %}
@@ -680,5 +708,10 @@
 
 {% block extra_js %}
 <script src="{% static 'js/cinematic-home.js' %}" defer></script>
+<script src="{% static 'js/vendor/three.min.js' %}" defer></script>
+<script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>
+<script src="{% static 'js/oil-motion.js' %}" defer></script>
+<script src="{% static 'js/fuel-product.js' %}" defer></script>
+<script src="{% static 'js/isomer-3d-stage.js' %}?v=5" defer></script>
 {% endblock %}
 

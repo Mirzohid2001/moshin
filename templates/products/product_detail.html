@@ -3,6 +3,10 @@
 
 {% block title %}{{ product.name }} - Isomer Oil{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=5">
+{% endblock %}
+
 {% block content %}
 <!-- Hero Section -->
 <section class="hero-section page-hero">
@@ -36,12 +40,9 @@
 
         <div class="row g-5">
             <div class="col-lg-6">
+                {% include 'partials/isomer_3d_stage.html' with scene='nozzle' embed='1' eyebrow='3D · ПРОДУКТ' title=product.name line='Осмотрите канистру в объёме — потяните мышью или пальцем.' hint='Интерактив' %}
                 {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-image">
-                {% else %}
-                <div class="d-flex align-items-center justify-content-center product-detail-image" style="background: rgba(19, 39, 79, 0.06);">
-                    <i class="fas fa-oil-can fa-4x text-primary"></i>
-                </div>
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-image mt-4">
                 {% endif %}
             </div>
 
@@ -174,6 +175,11 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/three.min.js' %}" defer></script>
+<script src="{% static 'js/isomer-3d-stage.js' %}?v=5" defer></script>
 {% endblock %}
 
 

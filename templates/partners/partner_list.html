@@ -3,6 +3,10 @@
 
 {% block title %}Партнеры - Isomer Oil{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=5">
+{% endblock %}
+
 {% block content %}
 <!-- Hero Section -->
 <section class="hero-section page-hero">
@@ -21,6 +25,8 @@
 </section>
 
 {% include 'partials/oil_ribbon.html' %}
+
+{% include 'partials/isomer_3d_stage.html' with scene='partners' eyebrow='СЕТЬ · 3D' title='Бензовоз. Сеть. Путь.' line='Центр Isomer Oil и узлы партнёров вокруг — живая схема сотрудничества. Потяните, чтобы рассмотреть сеть.' hint='Орбита в движении' %}
 
 <!-- Partners Section -->
 <section class="section">
@@ -246,4 +252,9 @@
         </div>
     </div>
 </section>
-{% endblock %} 
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/three.min.js' %}" defer></script>
+<script src="{% static 'js/isomer-3d-stage.js' %}?v=5" defer></script>
+{% endblock %}

@@ -150,6 +150,15 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Rate-limit counters (form spam protection). LocMem is per-process;
+# for multi-worker production prefer Redis/Memcached and keep the same API.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "isomer-oil-ratelimit",
+    }
+}
+
 try:
     from .settings_dev import *
 except ImportError:

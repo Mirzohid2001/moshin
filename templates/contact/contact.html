@@ -3,6 +3,10 @@
 
 {% block title %}Контакты - Isomer Oil{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=5">
+{% endblock %}
+
 {% block content %}
 <!-- Hero Section -->
 <section class="hero-section page-hero">
@@ -21,6 +25,8 @@
 </section>
 
 {% include 'partials/oil_ribbon.html' %}
+
+{% include 'partials/isomer_3d_stage.html' with scene='contact' eyebrow='СВЯЗЬ · 3D' title='Налив. Связь. Ответ.' line='Маркер и трубка — символ прямой линии к команде Isomer Oil. Потяните объект, затем напишите нам ниже.' hint='Потяните · напишите' %}
 
 <!-- Contact Section -->
 <section class="section">
@@ -267,5 +273,10 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/three.min.js' %}" defer></script>
+<script src="{% static 'js/isomer-3d-stage.js' %}?v=5" defer></script>
 {% endblock %}
 

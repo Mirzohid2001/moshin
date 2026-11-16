@@ -1,0 +1,16 @@
+{# Reusable Oryzo-style 3D stage. Args: scene, eyebrow, title, line, hint, embed #}
+<section class="i3d-stage{% if embed %} i3d-stage--embed{% endif %}" data-isomer-3d="{{ scene|default:'fuel-can' }}" aria-label="{{ title|default:'Isomer Oil 3D' }}">
+    <div class="i3d-stage-pin">
+        <canvas class="i3d-canvas" aria-hidden="true"></canvas>
+        <div class="i3d-grade" aria-hidden="true"></div>
+        <div class="i3d-ui">
+            <p class="i3d-eyebrow">{{ eyebrow|default:'ISO · 3D' }}</p>
+            <h2 class="i3d-title">{{ title|default:'Интерактивный объект' }}</h2>
+            <p class="i3d-line">{{ line|default:'Наведите курсор или потяните — осмотрите объект.' }}</p>
+            <p class="i3d-hint">
+                <span class="i3d-hint-dot"></span>
+                {{ hint|default:'Попробуйте навести курсор' }}
+            </p>
+        </div>
+    </div>
+</section>

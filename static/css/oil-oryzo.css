@@ -1,0 +1,53 @@
+/* Light motion polish — no covering orb */
+
+.oil-kinetic {
+    display: inline-flex;
+    flex-wrap: wrap;
+}
+
+.oil-kinetic-char {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 0.5em, 0);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 28ms);
+}
+
+.oil-kinetic.is-in .oil-kinetic-char {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+}
+
+body.cine-home .btn-cine {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+body.cine-home .btn-cine:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(255, 122, 40, 0.35);
+}
+
+.oil-film-beats li.is-active span {
+    color: #f0b44a !important;
+    text-shadow: 0 0 18px rgba(255, 140, 50, 0.5);
+}
+
+html.lenis,
+html.lenis body,
+body.has-lenis {
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oil-kinetic-char {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
