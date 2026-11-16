@@ -1,6 +1,30 @@
 from django.db import models
 from django.utils import timezone
 
+
+class FormRateBucket(models.Model):
+    """Persistent per-IP daily counters for form spam protection."""
+
+    scope = models.CharField(max_length=32, db_index=True)
+    ip = models.CharField(max_length=64, db_index=True)
+    day = models.DateField(db_index=True)
+    count = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Лимит форм"
+        verbose_name_plural = "Лимиты форм"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["scope", "ip", "day"],
+                name="uniq_form_rate_scope_ip_day",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.scope}:{self.ip}:{self.day}={self.count}"
+
+
 class ContactMessage(models.Model):
     name = models.CharField(max_length=200, verbose_name="Имя")
     email = models.EmailField(verbose_name="Email")

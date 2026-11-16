@@ -60,13 +60,12 @@ def create_order(request, product_id):
     product = get_object_or_404(Product, id=product_id, is_active=True)
 
     if request.method == "POST":
-        allowed, _remaining = hit_rate_limit(request, scope="order")
-        if not allowed:
-            messages.error(request, RATE_LIMIT_MESSAGE)
-            return redirect("products:product_detail", slug=product.slug)
-
         form = OrderForm(request.POST)
         if form.is_valid():
+            allowed, _remaining = hit_rate_limit(request)
+            if not allowed:
+                messages.error(request, RATE_LIMIT_MESSAGE)
+                return redirect("products:product_detail", slug=product.slug)
             order = form.save(commit=False)
             order.product = product
             order.save()

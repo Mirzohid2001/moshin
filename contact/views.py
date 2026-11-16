@@ -10,13 +10,12 @@ def contact(request):
     contact_info = ContactInfo.objects.first()
 
     if request.method == "POST":
-        allowed, _remaining = hit_rate_limit(request, scope="contact")
-        if not allowed:
-            messages.error(request, RATE_LIMIT_MESSAGE)
-            return redirect("contact:contact")
-
         form = ContactForm(request.POST)
         if form.is_valid():
+            allowed, _remaining = hit_rate_limit(request)
+            if not allowed:
+                messages.error(request, RATE_LIMIT_MESSAGE)
+                return redirect("contact:contact")
             form.save()
             messages.success(
                 request,
