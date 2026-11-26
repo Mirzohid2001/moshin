@@ -43,9 +43,25 @@
     z-index: 2;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 55% 50% at 62% 48%, rgba(255, 140, 50, 0.12) 0%, transparent 55%),
-        linear-gradient(90deg, rgba(8, 12, 20, 0.82) 0%, rgba(8, 12, 20, 0.35) 42%, rgba(8, 12, 20, 0.15) 100%),
-        linear-gradient(180deg, rgba(8, 12, 20, 0.35) 0%, transparent 30%, transparent 70%, rgba(8, 12, 20, 0.55) 100%);
+        radial-gradient(ellipse 48% 42% at 64% 46%, rgba(255, 150, 60, 0.22) 0%, transparent 58%),
+        radial-gradient(ellipse 30% 28% at 70% 40%, rgba(255, 220, 140, 0.12) 0%, transparent 55%),
+        linear-gradient(90deg, rgba(8, 12, 20, 0.78) 0%, rgba(8, 12, 20, 0.28) 40%, rgba(8, 12, 20, 0.1) 100%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.38) 0%, transparent 28%, transparent 68%, rgba(8, 12, 20, 0.62) 100%);
+}
+
+.fuel-product-grade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 40% 35% at 65% 48%, rgba(255, 140, 50, 0.18) 0%, transparent 70%);
+    animation: fuelBloomPulse 4.5s ease-in-out infinite;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+@keyframes fuelBloomPulse {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.06); }
 }
 
 .fuel-product-hud {
@@ -97,6 +113,18 @@
 .fuel-product-beats li.is-active {
     color: #f0b44a;
     text-shadow: 0 0 16px rgba(255, 140, 50, 0.45);
+    position: relative;
+}
+
+.fuel-product-beats li.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f0b44a, transparent);
+    box-shadow: 0 0 10px rgba(255, 160, 60, 0.7);
 }
 
 .fuel-product-beats li.is-done {
@@ -112,17 +140,24 @@
     max-width: min(26rem, 42vw);
     pointer-events: none;
     padding: 1.35rem 1.5rem 1.5rem;
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(12, 16, 24, 0.55), rgba(12, 16, 24, 0.22));
-    border: 1px solid rgba(255, 180, 100, 0.18);
-    backdrop-filter: blur(16px) saturate(1.2);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(10, 14, 22, 0.42), rgba(10, 14, 22, 0.12));
+    border: 1px solid rgba(255, 190, 110, 0.28);
+    backdrop-filter: blur(14px) saturate(1.25);
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        -1px 0 0 rgba(255, 160, 60, 0.35);
+    transition:
+        opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.4s ease;
 }
 
 .fuel-product-ui.is-swap {
-    opacity: 0.35;
-    transform: translateY(calc(-50% + 10px));
+    opacity: 0;
+    transform: translate3d(-18px, -50%, 0);
+    filter: blur(8px);
 }
 
 .fuel-product-eyebrow {
@@ -144,7 +179,9 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: #fff8f0;
-    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    text-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(255, 140, 50, 0.15);
 }
 
 .fuel-product-title span {
@@ -231,8 +268,10 @@
 .fuel-product-progress-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #e8a838, #ff7a28 55%, #ff9a50);
-    box-shadow: 0 0 18px rgba(255, 122, 40, 0.55);
+    background: linear-gradient(90deg, #f0c14a, #ff7a28 50%, #ffb060);
+    box-shadow:
+        0 0 22px rgba(255, 122, 40, 0.7),
+        0 0 4px rgba(255, 210, 140, 0.8);
     transition: width 0.08s linear;
 }
 
@@ -256,12 +295,23 @@
         font-size: clamp(1.7rem, 7vw, 2.3rem);
     }
 
+    /* Tablet/phone: no multi-screen sticky scrub */
     .fuel-product-spacer {
-        height: 280vh;
+        height: 0;
+    }
+
+    .fuel-product-pin {
+        position: relative;
+        height: min(72svh, 580px);
+        min-height: 420px;
     }
 
     .fuel-product-beats {
         display: none;
+    }
+
+    .fuel-product-canvas {
+        touch-action: pan-y;
     }
 }
 

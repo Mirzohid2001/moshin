@@ -68,6 +68,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "config.context_processors.turnstile",
             ],
         },
     },
@@ -167,3 +168,7 @@ except ImportError:
 # Telegram Bot Settings
 TELEGRAM_BOT_TOKEN = "8204120914:AAG0zSxg9AznHJn7d0c_9tQiYV82YePb-74"
 TELEGRAM_CHAT_ID = "6286760403"
+
+# Cloudflare Turnstile (override in settings_prod / env)
+TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "")
+TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY", "")

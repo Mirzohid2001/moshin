@@ -8,9 +8,10 @@
     if (!body.classList.contains('cine-home')) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compactMobile = window.matchMedia('(max-width: 991.98px)').matches;
     const LenisCtor = window.Lenis;
 
-    if (!reduced && typeof LenisCtor === 'function') {
+    if (!reduced && !compactMobile && typeof LenisCtor === 'function') {
         const lenis = new LenisCtor({
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

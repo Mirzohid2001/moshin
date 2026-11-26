@@ -1348,7 +1348,7 @@ main {
     height: 80px;
     width: auto;
     max-width: 320px;
-    min-width: 200px;
+    min-width: 0;
     object-fit: contain;
     filter: brightness(0) invert(1);
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1653,7 +1653,7 @@ main {
     .footer-logo {
         height: 65px;
         max-width: 260px;
-        min-width: 170px;
+        min-width: 0;
     }
 
     .footer-logo:hover {
@@ -1775,7 +1775,7 @@ main {
     .footer-logo {
         height: 60px;
         max-width: 240px;
-        min-width: 160px;
+        min-width: 0;
     }
 
     .partner-logo {

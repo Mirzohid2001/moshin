@@ -45,7 +45,7 @@
     z-index: 1;
     display: block;
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
 }
 
 .i3d-canvas.is-dragging {
@@ -58,8 +58,24 @@
     z-index: 2;
     pointer-events: none;
     background:
-        linear-gradient(90deg, rgba(8, 12, 20, 0.78) 0%, rgba(8, 12, 20, 0.28) 46%, rgba(8, 12, 20, 0.12) 100%),
-        linear-gradient(180deg, rgba(8, 12, 20, 0.3) 0%, transparent 28%, transparent 72%, rgba(8, 12, 20, 0.5) 100%);
+        radial-gradient(ellipse 45% 40% at 68% 48%, rgba(255, 150, 60, 0.18) 0%, transparent 60%),
+        linear-gradient(90deg, rgba(8, 12, 20, 0.72) 0%, rgba(8, 12, 20, 0.22) 44%, rgba(8, 12, 20, 0.08) 100%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.32) 0%, transparent 28%, transparent 70%, rgba(8, 12, 20, 0.55) 100%);
+}
+
+.i3d-grade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 35% 30% at 70% 45%, rgba(255, 180, 90, 0.14) 0%, transparent 70%);
+    animation: i3dBloom 5s ease-in-out infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+@keyframes i3dBloom {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.85; }
 }
 
 .i3d-ui {
@@ -71,11 +87,13 @@
     max-width: min(24rem, 40vw);
     pointer-events: none;
     padding: 1.2rem 1.35rem 1.35rem;
-    border-radius: 20px;
-    background: linear-gradient(145deg, rgba(12, 16, 24, 0.58), rgba(12, 16, 24, 0.22));
-    border: 1px solid rgba(255, 180, 100, 0.18);
-    backdrop-filter: blur(14px) saturate(1.15);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(10, 14, 22, 0.45), rgba(10, 14, 22, 0.12));
+    border: 1px solid rgba(255, 190, 110, 0.26);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.4),
+        -1px 0 0 rgba(255, 160, 60, 0.35);
 }
 
 .i3d-eyebrow {
@@ -97,6 +115,9 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: #fff8f0;
+    text-shadow:
+        0 10px 36px rgba(0, 0, 0, 0.45),
+        0 0 48px rgba(255, 140, 50, 0.12);
 }
 
 .i3d-line {

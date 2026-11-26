@@ -15,8 +15,8 @@
 
     function makeEnv() {
         const c = document.createElement('canvas');
-        c.width = 256;
-        c.height = 256;
+        c.width = 512;
+        c.height = 512;
         const ctx = c.getContext('2d');
         const faces = [];
         [
@@ -26,17 +26,23 @@
             ['#0a0e14', '#1a1210'],
             ['#243040', '#4a3018'],
             ['#182028', '#3a2414'],
-        ].forEach(([a, b]) => {
-            const g = ctx.createLinearGradient(0, 0, 0, 256);
+        ].forEach(([a, b], fi) => {
+            const g = ctx.createLinearGradient(0, 0, 0, 512);
             g.addColorStop(0, a);
             g.addColorStop(1, b);
             ctx.fillStyle = g;
-            ctx.fillRect(0, 0, 256, 256);
-            const rg = ctx.createRadialGradient(90, 70, 10, 120, 90, 140);
-            rg.addColorStop(0, 'rgba(255,180,90,0.35)');
+            ctx.fillRect(0, 0, 512, 512);
+            const rg = ctx.createRadialGradient(160, 120, 12, 200, 150, 260);
+            rg.addColorStop(0, 'rgba(255,200,110,0.55)');
+            rg.addColorStop(0.45, 'rgba(255,140,60,0.18)');
             rg.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rg;
-            ctx.fillRect(0, 0, 256, 256);
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = 'rgba(255,245,220,0.14)';
+            for (let i = 0; i < 7; i++) {
+                const x = 48 + ((i * 67 + fi * 19) % 420);
+                ctx.fillRect(x, 0, 5 + (i % 2), 512);
+            }
             faces.push(c.toDataURL());
         });
         const tex = new THREE.CubeTextureLoader().load(faces);
@@ -333,7 +339,7 @@
         if (renderer.outputColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
         if (THREE.ACESFilmicToneMapping) {
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.18;
+            renderer.toneMappingExposure = 1.3;
         }
 
         const scene = new THREE.Scene();
@@ -487,9 +493,9 @@
                 drag.vy *= 0.91;
             }
 
-            const auto = reduced ? 0 : t * 0.2;
-            const ty = drag.yaw + pointer.x * 0.5 + auto;
-            const tx = drag.pitch + pointer.y * 0.18;
+            const auto = reduced ? 0 : Math.sin(t * 0.22) * 0.35 + t * 0.06;
+            const ty = drag.yaw + pointer.x * 0.62 + auto;
+            const tx = drag.pitch + pointer.y * 0.26;
             product.rotation.y += (ty - product.rotation.y) * 0.1;
             product.rotation.x += (tx - product.rotation.x) * 0.1;
             product.position.y = baseY + Math.sin(t * 1.1) * 0.04;

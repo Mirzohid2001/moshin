@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.views.generic import ListView, DetailView
 from config.ratelimit import hit_rate_limit, RATE_LIMIT_MESSAGE
+from config.turnstile import TURNSTILE_ERROR_MESSAGE, verify_turnstile
 from .models import Category, Product, Order
 from .forms import OrderForm
 
@@ -62,6 +63,9 @@ def create_order(request, product_id):
     if request.method == "POST":
         form = OrderForm(request.POST)
         if form.is_valid():
+            if not verify_turnstile(request):
+                messages.error(request, TURNSTILE_ERROR_MESSAGE)
+                return redirect("products:product_detail", slug=product.slug)
             allowed, _remaining = hit_rate_limit(request)
             if not allowed:
                 messages.error(request, RATE_LIMIT_MESSAGE)

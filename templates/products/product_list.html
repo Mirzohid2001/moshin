@@ -54,7 +54,7 @@
 
         <div class="row g-4 products-grid justify-content-center">
             {% for product in products %}
-            <div class="col-lg-4 col-md-6 product-item" data-category="{{ product.category.slug }}" style="max-width: 380px;">
+            <div class="col-lg-4 col-md-6 col-sm-6 product-item" data-category="{{ product.category.slug }}">
                 <div class="card product-card h-100">
                     {% if product.image %}
                     <img src="{{ product.image.url }}" class="product-image" alt="{{ product.name }}">

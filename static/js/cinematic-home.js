@@ -5,6 +5,7 @@
  */
 (function () {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compactMobile = window.matchMedia('(max-width: 991.98px)').matches;
     const body = document.body;
 
     /* ---------- Entrance ---------- */
@@ -366,12 +367,24 @@
             requestAnimationFrame(update);
         };
 
-        if (reduced) {
+        if (reduced || compactMobile) {
             root.style.setProperty('--film-progress', '1');
             root.style.setProperty('--film-shot-local', '1');
             if (barEl) barEl.style.width = '100%';
             shots.forEach((s) => s.classList.add('is-active'));
-            setShot(N - 1, 1);
+            // Show posters as a compact stacked gallery on phones.
+            videos.forEach((vid) => {
+                if (!vid) return;
+                vid.pause();
+                vid.removeAttribute('autoplay');
+                if (compactMobile) {
+                    vid.preload = 'none';
+                    try {
+                        vid.load();
+                    } catch (_) { /* ignore */ }
+                }
+            });
+            setShot(0, 1);
             if (soundBtn) soundBtn.hidden = true;
             return;
         }

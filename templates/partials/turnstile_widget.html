@@ -1,0 +1,6 @@
+{% if TURNSTILE_SITE_KEY %}
+<div class="col-12">
+    <div class="cf-turnstile" data-sitekey="{{ TURNSTILE_SITE_KEY }}" data-theme="light"></div>
+</div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}

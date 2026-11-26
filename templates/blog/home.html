@@ -34,10 +34,10 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/cinematic-home.css' %}">
+<link rel="stylesheet" href="{% static 'css/cinematic-home.css' %}?v=8">
 <link rel="stylesheet" href="{% static 'css/oil-oryzo.css' %}">
-<link rel="stylesheet" href="{% static 'css/fuel-product.css' %}">
-<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/fuel-product.css' %}?v=6">
+<link rel="stylesheet" href="{% static 'css/isomer-3d-stage.css' %}?v=6">
 {% endblock %}
 
 {% block body_class %}cine-home{% endblock %}
@@ -58,6 +58,16 @@
             >
             <div class="cine-grade"></div>
             <div class="cine-vignette"></div>
+            <div class="cine-heat" aria-hidden="true"></div>
+            <div class="cine-grain" aria-hidden="true"></div>
+        </div>
+
+        <div class="cine-atmosphere" aria-hidden="true">
+            <div class="cine-smoke-wrap">
+                <div class="cine-smoke cine-smoke--1"></div>
+                <div class="cine-smoke cine-smoke--2"></div>
+                <div class="cine-smoke cine-smoke--3"></div>
+            </div>
         </div>
 
         <div class="cine-gates" aria-hidden="true">
@@ -202,7 +212,7 @@
             <div class="oil-film-focus" aria-hidden="true"></div>
 
             <div class="oil-film-shots" aria-hidden="true">
-                <article class="oil-film-shot is-active" data-film-shot="0">
+                <article class="oil-film-shot is-active" data-film-shot="0" data-mobile-label="01 · Приём сырья">
                     <div class="oil-film-plate" data-kenburns="dolly">
                         <video class="oil-film-video" muted playsinline preload="auto" poster="{% static 'images/film/film-01-intake.jpg' %}">
                             <source src="{% static 'videos/film/film-01-intake.mp4' %}" type="video/mp4">
@@ -210,7 +220,7 @@
                     </div>
                     <div class="oil-film-grade"></div>
                 </article>
-                <article class="oil-film-shot" data-film-shot="1">
+                <article class="oil-film-shot" data-film-shot="1" data-mobile-label="02 · Переработка">
                     <div class="oil-film-plate" data-kenburns="rise">
                         <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-02-refine.jpg' %}">
                             <source src="{% static 'videos/film/film-02-refine.mp4' %}" type="video/mp4">
@@ -218,7 +228,7 @@
                     </div>
                     <div class="oil-film-grade"></div>
                 </article>
-                <article class="oil-film-shot" data-film-shot="2">
+                <article class="oil-film-shot" data-film-shot="2" data-mobile-label="03 · Резервуар">
                     <div class="oil-film-plate" data-kenburns="dolly">
                         <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-03-reservoir.jpg' %}">
                             <source src="{% static 'videos/film/film-03-reservoir.mp4' %}" type="video/mp4">
@@ -226,7 +236,7 @@
                     </div>
                     <div class="oil-film-grade"></div>
                 </article>
-                <article class="oil-film-shot" data-film-shot="3">
+                <article class="oil-film-shot" data-film-shot="3" data-mobile-label="04 · Налив">
                     <div class="oil-film-plate" data-kenburns="lean">
                         <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-04-loading.jpg' %}">
                             <source src="{% static 'videos/film/film-04-loading.mp4' %}" type="video/mp4">
@@ -234,7 +244,7 @@
                     </div>
                     <div class="oil-film-grade"></div>
                 </article>
-                <article class="oil-film-shot" data-film-shot="4">
+                <article class="oil-film-shot" data-film-shot="4" data-mobile-label="05 · Доставка">
                     <div class="oil-film-plate" data-kenburns="rush">
                         <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-05-highway.jpg' %}">
                             <source src="{% static 'videos/film/film-05-highway.mp4' %}" type="video/mp4">
@@ -242,7 +252,7 @@
                     </div>
                     <div class="oil-film-grade"></div>
                 </article>
-                <article class="oil-film-shot" data-film-shot="5">
+                <article class="oil-film-shot" data-film-shot="5" data-mobile-label="06 · АЗС">
                     <div class="oil-film-plate" data-kenburns="arrive">
                         <video class="oil-film-video" muted playsinline preload="metadata" poster="{% static 'images/film/film-06-station.jpg' %}">
                             <source src="{% static 'videos/film/film-06-station.mp4' %}" type="video/mp4">
@@ -407,7 +417,7 @@
         {% if featured_products %}
         <div class="row g-4 products-grid justify-content-center">
             {% for product in featured_products %}
-            <div class="col-xl-3 col-lg-4 col-md-6" style="max-width: 340px;">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
                 <div class="card product-card interactive-card h-100 animate-delay-sm" data-animate="fade-up" data-delay="0.{{ forloop.counter }}s">
                     {% if product.image %}
                     <img src="{{ product.image.url }}" class="product-image" alt="{{ product.name }}">
@@ -423,13 +433,13 @@
                         </div>
                         <h5 class="card-title mb-1">{{ product.name }}</h5>
                         <p class="card-text flex-grow-1">{{ product.description|truncatewords:22 }}</p>
-                        <div class="d-flex justify-content-between align-items-center gap-2">
-                            <a href="{% url 'products:product_detail' product.slug %}" class="btn btn-outline-primary flex-grow-1">
-                                Подробнее
+                        <div class="product-card-actions">
+                            <a href="{% url 'products:product_detail' product.slug %}" class="btn-product btn-product--ghost">
+                                <span>Подробнее</span>
                             </a>
-                            <a href="{% url 'products:product_detail' product.slug %}" class="btn btn-primary">
-                                <i class="fas fa-cart-plus me-2"></i>
-                                Заказать
+                            <a href="{% url 'products:product_detail' product.slug %}" class="btn-product btn-product--order">
+                                <i class="fas fa-bolt" aria-hidden="true"></i>
+                                <span>Заказать</span>
                             </a>
                         </div>
                     </div>
@@ -446,9 +456,9 @@
         </div>
         {% endif %}
         <div class="text-center mt-5">
-            <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-lg" data-animate="fade-up" data-delay="0.2s">
-                <i class="fas fa-list me-2"></i>
-                Все продукты
+            <a href="{% url 'products:product_list' %}" class="btn-product-catalog" data-animate="fade-up" data-delay="0.2s">
+                <span>Все продукты</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
     </div>
@@ -707,11 +717,11 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/cinematic-home.js' %}" defer></script>
+<script src="{% static 'js/cinematic-home.js' %}?v=6" defer></script>
 <script src="{% static 'js/vendor/three.min.js' %}" defer></script>
 <script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>
 <script src="{% static 'js/oil-motion.js' %}" defer></script>
-<script src="{% static 'js/fuel-product.js' %}" defer></script>
-<script src="{% static 'js/isomer-3d-stage.js' %}?v=5" defer></script>
+<script src="{% static 'js/fuel-product.js' %}?v=6" defer></script>
+<script src="{% static 'js/isomer-3d-stage.js' %}?v=6" defer></script>
 {% endblock %}
 

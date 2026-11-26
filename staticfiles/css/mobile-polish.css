@@ -1,0 +1,550 @@
+/* Mobile polish — readability, overflow, compact cinema */
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+img,
+video,
+canvas,
+svg,
+iframe {
+    max-width: 100%;
+}
+
+/* Allow vertical page scroll while touching 3D canvases */
+.fuel-product-canvas,
+.i3d-canvas {
+    touch-action: pan-y;
+}
+
+@media (max-width: 991.98px) {
+    .container,
+    .container-fluid {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    .row {
+        --bs-gutter-x: 1.1rem;
+    }
+
+    /* Page heroes readable on tablet too */
+    .hero-section.page-hero {
+        padding: 6.5rem 0 2.85rem;
+        background:
+            linear-gradient(180deg, rgba(8, 14, 26, 0.76) 0%, rgba(8, 14, 26, 0.58) 42%, rgba(8, 14, 26, 0.8) 100%),
+            var(--oil-photo) center 38% / cover no-repeat !important;
+    }
+
+    .hero-section.page-hero::before {
+        background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 130, 50, 0.16) 0%, transparent 60%);
+        opacity: 1;
+    }
+
+    .page-hero .hero-content {
+        max-width: 100%;
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .page-hero .hero-title {
+        color: #fff8f0;
+        text-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+        font-size: clamp(1.95rem, 6vw, 2.55rem);
+    }
+
+    .page-hero .hero-subtitle {
+        color: rgba(255, 244, 230, 0.88);
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+        margin-inline: auto;
+    }
+
+    .page-hero .highlight-badge {
+        background: rgba(12, 18, 32, 0.72);
+        border-color: rgba(240, 180, 100, 0.45);
+        color: #fff8f0;
+        backdrop-filter: blur(10px);
+    }
+
+    .page-hero .highlight-badge i {
+        color: #f0b44a;
+    }
+
+    /* Catalog filters: no clipped btn-group */
+    .catalog-toolbar .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        width: 100%;
+        justify-content: flex-start !important;
+    }
+
+    .catalog-toolbar .btn-group > .btn {
+        border-radius: 999px !important;
+        margin: 0 !important;
+        flex: 0 1 auto;
+    }
+
+    .catalog-toolbar .filter-btn {
+        white-space: nowrap;
+    }
+
+    /* Product grid: use full width on phone; 2-col from sm handled below */
+    .products-grid > [class*="col-"],
+    .products-grid .product-item {
+        max-width: none !important;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    /* Fuel path: kill multi-screen scrub on tablet too */
+    .fuel-product-spacer {
+        height: 0 !important;
+    }
+
+    .fuel-product-pin {
+        position: relative !important;
+        height: min(70svh, 560px);
+        min-height: 420px;
+    }
+
+    .fuel-product-ui {
+        left: 0.85rem;
+        right: 0.85rem;
+        bottom: 1rem;
+        top: auto;
+        transform: none;
+        max-width: none;
+        padding: 0.9rem 1rem;
+        border-radius: 16px;
+    }
+
+    .fuel-product-title {
+        font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+    }
+
+    .fuel-product-beats {
+        display: none !important;
+    }
+
+    .fuel-product-hint {
+        display: none;
+    }
+
+    .fuel-product-hud {
+        top: 0.85rem;
+        left: 0.85rem;
+        right: 0.85rem;
+    }
+
+    /* 3D embed stages */
+    .i3d-stage-pin,
+    .home-about--cine .i3d-stage-pin,
+    .home-products .i3d-stage-pin {
+        height: min(62svh, 480px) !important;
+        min-height: 340px !important;
+    }
+
+    .i3d-ui {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.85rem;
+        top: auto;
+        transform: none;
+        max-width: none;
+        padding: 0.85rem 0.95rem 0.95rem;
+        border-radius: 16px;
+    }
+
+    .i3d-title {
+        font-size: clamp(1.2rem, 5.5vw, 1.65rem);
+    }
+
+    .i3d-line {
+        font-size: 0.86rem;
+        line-height: 1.45;
+        margin-bottom: 0;
+    }
+
+    .i3d-hint {
+        display: none;
+    }
+
+    /* Footer / logos */
+    .footer-logo {
+        height: 56px !important;
+        max-width: min(200px, 70vw) !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    .navbar.navbar--isomer .navbar-logo {
+        height: 44px;
+        max-width: 160px;
+    }
+
+    .section {
+        padding-top: 3.25rem;
+        padding-bottom: 3.25rem;
+    }
+
+    .map-container {
+        height: 280px !important;
+    }
+}
+
+@media (max-width: 991.98px) and (min-width: 576px) {
+    .products-grid > [class*="col-"],
+    .products-grid .product-item {
+        flex: 0 0 50%;
+        width: 50%;
+        max-width: 50% !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    main {
+        padding-top: 0;
+    }
+
+    body:not(.cine-home) main {
+        padding-top: 0;
+    }
+
+    /* —— Cinematic home hero —— */
+    .cinematic-hero .cine-content {
+        padding: 5rem 1.1rem 3.75rem;
+    }
+
+    .cinematic-hero .cine-content::before {
+        inset: 4% -4% 2%;
+        background: radial-gradient(ellipse at center, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.35) 52%, transparent 78%);
+    }
+
+    .cinematic-hero .cine-brand,
+    .cine-brand {
+        font-size: clamp(2.15rem, 10.5vw, 2.85rem) !important;
+        letter-spacing: 0.05em !important;
+        word-break: keep-all;
+        line-height: 0.95;
+    }
+
+    .cine-brand-line--accent {
+        letter-spacing: 0.12em !important;
+        color: #ffd27a;
+        text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+        font-size: 0.68em;
+    }
+
+    .cine-tagline {
+        font-size: 0.95rem;
+        max-width: 20rem;
+        color: rgba(255, 255, 255, 0.94);
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+        margin-bottom: 1.5rem;
+    }
+
+    .cine-cta {
+        width: 100%;
+        max-width: 18.5rem;
+        margin-inline: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .btn-cine {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .cine-gate {
+        width: 48% !important;
+    }
+
+    /* —— Fuel product: compact —— */
+    .fuel-product-pin {
+        height: min(68svh, 520px);
+        min-height: 400px;
+    }
+
+    .fuel-product-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .fuel-product-facts li {
+        font-size: 0.68rem;
+        padding: 0.28rem 0.55rem;
+    }
+
+    .fuel-product-line {
+        font-size: 0.86rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .fuel-product-kicker {
+        font-size: 0.65rem;
+        margin-bottom: 0.35rem;
+    }
+
+    /* —— Oil film: compact stacked cards —— */
+    .oil-film .oil-film-pin,
+    .oil-film-pin {
+        position: relative !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .oil-film-scrub,
+    .oil-film-scrub-slot {
+        display: none !important;
+        height: 0 !important;
+    }
+
+    .oil-film .oil-film-shots,
+    .oil-film-shots {
+        position: relative !important;
+        inset: auto !important;
+        display: grid !important;
+        gap: 0.65rem;
+        padding: 0.75rem 0.75rem 1rem;
+    }
+
+    .oil-film .oil-film-shot,
+    .oil-film-shot {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        min-height: 0 !important;
+        height: 28svh !important;
+        max-height: 200px !important;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .oil-film .oil-film-plate,
+    .oil-film .oil-film-video {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+    }
+
+    .oil-film .oil-film-focus,
+    .oil-film .oil-film-vignette {
+        display: none !important;
+    }
+
+    .oil-film-hud,
+    .oil-film-process,
+    .oil-film-titlecard,
+    .oil-film-progress,
+    .oil-film-sound {
+        display: none !important;
+    }
+
+    .oil-film-shot::after {
+        content: attr(data-mobile-label);
+        position: absolute;
+        left: 0.7rem;
+        right: 0.7rem;
+        bottom: 0.7rem;
+        z-index: 5;
+        padding: 0.55rem 0.7rem;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(12, 20, 34, 0.35), rgba(8, 14, 26, 0.82));
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(10px);
+        color: #fff8f0;
+        font-family: 'Oswald', 'Manrope', sans-serif;
+        font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1.2;
+        pointer-events: none;
+    }
+
+    .oil-film-plate,
+    .oil-film-video,
+    .oil-film-grade {
+        border-radius: inherit;
+    }
+
+    /* —— Ribbon —— */
+    .oil-ribbon {
+        overflow: hidden;
+        padding: 0.65rem 0;
+    }
+
+    .oil-ribbon-track {
+        animation-duration: 28s;
+    }
+
+    .oil-ribbon-track span {
+        padding: 0 1.1rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+    }
+
+    .section {
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.55rem, 7vw, 2rem);
+    }
+
+    .section-lead {
+        font-size: 0.95rem;
+    }
+
+    .footer .col-lg-2,
+    .footer .col-lg-4,
+    .footer .col-md-6 {
+        margin-bottom: 1.25rem;
+    }
+
+    .footer {
+        text-align: center;
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer .social-links {
+        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    /* Product cards: stack CTAs, no nowrap overflow */
+    .product-card .card-body .d-flex.justify-content-between {
+        flex-wrap: wrap;
+    }
+
+    .product-card .card-body .btn {
+        white-space: normal;
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .product-card .product-meta {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        font-size: 0.72rem;
+    }
+
+    .contact-aside-card .card,
+    .product-info-card {
+        border-radius: 18px;
+    }
+
+    /* Navbar */
+    .navbar.navbar--isomer .navbar-logo {
+        height: 40px;
+        max-width: 140px;
+    }
+
+    .navbar.navbar--isomer .navbar-toggler {
+        padding: 0.4rem 0.5rem;
+        border-width: 1px;
+    }
+
+    .navbar.navbar--isomer .navbar-collapse {
+        max-height: min(70svh, 480px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navbar.navbar--isomer .nav-link {
+        padding: 0.7rem 0.25rem;
+        font-size: 0.95rem;
+    }
+
+    .home-about-below {
+        padding: 2rem 0 2.75rem;
+    }
+
+    .capability-item,
+    .stat-item,
+    .testimonial-card {
+        padding: 1.25rem 1.1rem;
+    }
+
+    .stat-number {
+        font-size: 2.1rem;
+    }
+
+    .partner-logo {
+        max-height: 56px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .page-hero .hero-title {
+        font-size: clamp(1.65rem, 8.5vw, 2.1rem);
+    }
+
+    .page-hero .hero-subtitle {
+        font-size: 0.92rem;
+    }
+
+    .fuel-product-pin,
+    .i3d-stage-pin,
+    .home-about--cine .i3d-stage-pin,
+    .home-products .i3d-stage-pin {
+        min-height: 320px !important;
+        height: min(64svh, 460px) !important;
+    }
+
+    .oil-film .oil-film-shot,
+    .oil-film-shot {
+        height: 24svh !important;
+        max-height: 168px !important;
+    }
+
+    .products-grid > [class*="col-"],
+    .products-grid .product-item {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .cine-brand {
+        font-size: clamp(1.95rem, 11vw, 2.45rem) !important;
+    }
+
+    .map-container {
+        height: 240px !important;
+    }
+
+    .footer-logo {
+        height: 48px !important;
+        max-width: min(180px, 65vw) !important;
+    }
+}
+
+/* Hover lifts feel wrong on touch — keep static */
+@media (hover: none) {
+    .product-card:hover,
+    .capability-item:hover,
+    .testimonial-card:hover,
+    .interactive-card:hover {
+        transform: none !important;
+    }
+}

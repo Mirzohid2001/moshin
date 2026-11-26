@@ -14,6 +14,7 @@
     }
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compactMobile = window.matchMedia('(max-width: 991.98px)').matches;
     const lineEl = document.getElementById('fuel-product-line');
     const titleEl = document.getElementById('fuel-product-title');
     const eyebrowEl = document.getElementById('fuel-product-eyebrow');
@@ -29,50 +30,50 @@
             title: 'Сырьё входит в систему',
             line: 'Клапан и трубопровод — первая точка контроля на входе.',
             facts: ['Клапан', 'Давление', 'Поток'],
-            cam: { x: 0.2, y: 0.45, z: 5.1 },
+            cam: { x: 0.15, y: 0.35, z: 4.55, lookY: 0.05, fov: 32 },
         },
         {
             eyebrow: 'ШАГ 02 · ПЕРЕРАБОТКА',
             title: 'Колонна в работе',
             line: 'Температура и фракции — здесь рождается товарный продукт.',
             facts: ['Колонна', 'Тепло', 'Фракции'],
-            cam: { x: 0.55, y: 0.85, z: 5.6 },
+            cam: { x: 0.75, y: 1.05, z: 5.35, lookY: 0.55, fov: 28 },
         },
         {
             eyebrow: 'ШАГ 03 · РЕЗЕРВУАР',
             title: 'Запас под контролем',
             line: 'Готовый продукт ждёт отгрузки в стальном объёме.',
             facts: ['Объём', 'Уровень', 'Безопасность'],
-            cam: { x: 0.4, y: 0.7, z: 5.5 },
+            cam: { x: 0.55, y: 0.8, z: 5.15, lookY: 0.2, fov: 30 },
         },
         {
             eyebrow: 'ШАГ 04 · НАЛИВ',
             title: 'Налив на эстакаде',
             line: 'Рукав и стояк соединяют завод с автоцистерной.',
             facts: ['Стояк', 'Рукав', 'Учёт'],
-            cam: { x: 0.15, y: 0.55, z: 5.2 },
+            cam: { x: -0.05, y: 0.65, z: 4.7, lookY: 0.25, fov: 31 },
         },
         {
             eyebrow: 'ШАГ 05 · ДОСТАВКА',
             title: 'Бензовоз в пути',
             line: 'Цистерна уходит с площадки к сети АЗС и партнёрам.',
             facts: ['Маршрут', 'Груз', 'Срок'],
-            cam: { x: 0.1, y: 0.5, z: 5.8 },
+            cam: { x: 0.05, y: 0.55, z: 5.55, lookY: 0.1, fov: 34 },
         },
         {
             eyebrow: 'ШАГ 06 · АЗС',
             title: 'Точка выдачи топлива',
             line: 'Пистолет, шланг, клапан — финал пути в привычном жесте.',
             facts: ['АИ-92 / 95', 'Дизель', 'Сеть АЗС'],
-            cam: { x: 0.35, y: 0.5, z: 5.0 },
+            cam: { x: 0.4, y: 0.42, z: 4.35, lookY: 0.05, fov: 29 },
         },
     ];
 
     /* ---------- Env map (warm industrial reflections) ---------- */
     function makeEnvMap(renderer) {
         const c = document.createElement('canvas');
-        c.width = 256;
-        c.height = 256;
+        c.width = 512;
+        c.height = 512;
         const ctx = c.getContext('2d');
         const faces = [];
         const paints = [
@@ -83,18 +84,27 @@
             ['#243040', '#4a3018'], // pz
             ['#182028', '#3a2414'], // nz
         ];
-        paints.forEach(([a, b]) => {
-            const g = ctx.createLinearGradient(0, 0, 0, 256);
+        paints.forEach(([a, b], fi) => {
+            const g = ctx.createLinearGradient(0, 0, 0, 512);
             g.addColorStop(0, a);
             g.addColorStop(1, b);
             ctx.fillStyle = g;
-            ctx.fillRect(0, 0, 256, 256);
-            // soft highlight
-            const rg = ctx.createRadialGradient(90, 70, 10, 120, 90, 140);
-            rg.addColorStop(0, 'rgba(255,180,90,0.35)');
+            ctx.fillRect(0, 0, 512, 512);
+            // warm key lobe
+            const rg = ctx.createRadialGradient(160, 120, 12, 200, 150, 260);
+            rg.addColorStop(0, 'rgba(255,200,110,0.55)');
+            rg.addColorStop(0.45, 'rgba(255,140,60,0.18)');
             rg.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rg;
-            ctx.fillRect(0, 0, 256, 256);
+            ctx.fillRect(0, 0, 512, 512);
+            // industrial window streaks for sharper chrome
+            ctx.fillStyle = 'rgba(255,245,220,0.14)';
+            for (let i = 0; i < 7; i++) {
+                const x = 48 + ((i * 67 + fi * 19) % 420);
+                ctx.fillRect(x, 0, 5 + (i % 2), 512);
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillRect(0, 70 + (fi % 3) * 40, 512, 18);
             faces.push(c.toDataURL());
         });
         const loader = new THREE.CubeTextureLoader();
@@ -108,28 +118,28 @@
     const mk = (opts) => new Phys(opts);
 
     const steel = mk({
-        color: '#9aa3b0',
-        metalness: 0.95,
-        roughness: 0.22,
-        envMapIntensity: 1.25,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.35,
+        color: '#a8b2c0',
+        metalness: 0.98,
+        roughness: 0.16,
+        envMapIntensity: 1.55,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.28,
     });
     const steelDark = mk({
-        color: '#232830',
-        metalness: 0.9,
-        roughness: 0.32,
-        envMapIntensity: 1.1,
+        color: '#1c222c',
+        metalness: 0.94,
+        roughness: 0.26,
+        envMapIntensity: 1.3,
     });
     const amber = mk({
         color: '#f0a040',
-        metalness: 0.65,
-        roughness: 0.18,
+        metalness: 0.7,
+        roughness: 0.14,
         emissive: '#ff6a1a',
-        emissiveIntensity: 0.35,
-        envMapIntensity: 1.2,
-        clearcoat: 0.6,
-        clearcoatRoughness: 0.2,
+        emissiveIntensity: 0.55,
+        envMapIntensity: 1.45,
+        clearcoat: 0.75,
+        clearcoatRoughness: 0.15,
     });
     const rubber = mk({
         color: '#14161a',
@@ -138,20 +148,20 @@
         envMapIntensity: 0.35,
     });
     const chrome = mk({
-        color: '#e8eef6',
+        color: '#f2f6fc',
         metalness: 1,
-        roughness: 0.08,
-        envMapIntensity: 1.6,
+        roughness: 0.045,
+        envMapIntensity: 2.05,
         clearcoat: 1,
-        clearcoatRoughness: 0.08,
+        clearcoatRoughness: 0.05,
     });
     const whiteTank = mk({
-        color: '#efeae2',
-        metalness: 0.55,
-        roughness: 0.28,
-        envMapIntensity: 1.15,
-        clearcoat: 0.4,
-        clearcoatRoughness: 0.3,
+        color: '#f3eee6',
+        metalness: 0.62,
+        roughness: 0.22,
+        envMapIntensity: 1.4,
+        clearcoat: 0.5,
+        clearcoatRoughness: 0.22,
     });
 
     const cloneMat = (m) => m.clone();
@@ -404,11 +414,11 @@
     if (renderer.outputColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
     if (THREE.ACESFilmicToneMapping) {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
+        renderer.toneMappingExposure = 1.32;
     }
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0c1018, 0.045);
+    scene.fog = new THREE.FogExp2(0x0a0e14, 0.038);
 
     const envMap = makeEnvMap(renderer);
     scene.environment = envMap;
@@ -418,17 +428,22 @@
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
     camera.position.set(0.35, 0.55, 5.3);
+    const camLook = { x: 0.75, y: 0.15, z: 0 };
+    const camFov = { current: 30, target: 30 };
 
-    scene.add(new THREE.AmbientLight(0x6a7a98, 0.4));
-    scene.add(new THREE.HemisphereLight(0xffc090, 0x101820, 0.55));
-    const key = new THREE.DirectionalLight(0xffe0b8, 2.8);
-    key.position.set(4.5, 7, 3.5);
+    scene.add(new THREE.AmbientLight(0x7a8aa8, 0.32));
+    scene.add(new THREE.HemisphereLight(0xffd0a0, 0x0c121c, 0.7));
+    const key = new THREE.DirectionalLight(0xffe8c8, 3.2);
+    key.position.set(4.8, 7.5, 3.8);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff7a28, 1.6);
-    rim.position.set(-5, 2.5, -3.5);
+    const rim = new THREE.DirectionalLight(0xff7a28, 2.1);
+    rim.position.set(-5.5, 2.8, -3.8);
     scene.add(rim);
-    const spot = new THREE.SpotLight(0xffb070, 2.2, 18, Math.PI / 5, 0.45, 1);
-    spot.position.set(2.5, 5.5, 4);
+    const fill = new THREE.DirectionalLight(0x88aacc, 0.55);
+    fill.position.set(-2, 3, 5);
+    scene.add(fill);
+    const spot = new THREE.SpotLight(0xffc090, 2.8, 20, Math.PI / 5.5, 0.4, 1);
+    spot.position.set(2.8, 5.8, 4.2);
     scene.add(spot);
     scene.add(spot.target);
 
@@ -509,17 +524,22 @@
     let stageIndex = 0;
     const camTarget = { x: 0.35, y: 0.55, z: 5.3 };
 
-    const setMeshesOpacity = (group, opacity) => {
+    const setStageWeight = (group, weight) => {
+        const w = Math.max(0, Math.min(1, weight));
+        group.visible = w > 0.03;
+        group.userData.opacity = w;
+        group.scale.setScalar(0.88 + w * 0.14);
+        // Keep PBR solid — no transparent metals
         group.traverse((o) => {
             if (!o.isMesh || !o.material) return;
             const mats = Array.isArray(o.material) ? o.material : [o.material];
             mats.forEach((m) => {
-                m.transparent = true;
-                m.opacity = Math.max(0, opacity * (m.userData.baseOpacity != null ? m.userData.baseOpacity : 1));
-                m.depthWrite = opacity > 0.45;
+                if (m.userData && m.userData.keepTransparent) return;
+                m.transparent = false;
+                m.opacity = 1;
+                m.depthWrite = true;
             });
         });
-        group.visible = opacity > 0.02;
     };
 
     const applyStageCopy = (idx) => {
@@ -532,7 +552,7 @@
             if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
             if (factsEl) factsEl.innerHTML = s.facts.map((f) => `<li>${f}</li>`).join('');
             if (uiEl) uiEl.classList.remove('is-swap');
-        }, 180);
+        }, 200);
         beats.forEach((b) => {
             const i = Number(b.getAttribute('data-fuel-beat'));
             b.classList.toggle('is-active', i === idx);
@@ -541,6 +561,8 @@
         camTarget.x = s.cam.x;
         camTarget.y = s.cam.y;
         camTarget.z = s.cam.z;
+        camLook.y = s.cam.lookY != null ? s.cam.lookY : 0.15;
+        camFov.target = s.cam.fov != null ? s.cam.fov : 30;
     };
 
     canvas.addEventListener('pointerdown', (e) => {
@@ -608,9 +630,29 @@
             applyStageCopy(idx);
         }
     };
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
-    applyStageCopy(0);
+    const goStage = (idx) => {
+        const next = Math.max(0, Math.min(STAGES.length - 1, idx));
+        stageIndex = next;
+        scrollP = (next + 0.5) / STAGES.length;
+        if (barEl) barEl.style.width = `${(((next + 1) / STAGES.length) * 100).toFixed(2)}%`;
+        applyStageCopy(next);
+    };
+
+    beats.forEach((b) => {
+        b.style.cursor = 'pointer';
+        b.addEventListener('click', () => {
+            const i = Number(b.getAttribute('data-fuel-beat'));
+            if (!Number.isNaN(i)) goStage(i);
+        });
+    });
+
+    if (compactMobile || reduced) {
+        goStage(0);
+    } else {
+        window.addEventListener('scroll', updateScroll, { passive: true });
+        updateScroll();
+        applyStageCopy(0);
+    }
 
     const clock = new THREE.Clock();
     console.info('[isomer] premium 3D fuel path ready');
@@ -638,25 +680,30 @@
 
         products.forEach((g, i) => {
             let op = 0;
-            if (i === idx) op = 1 - local * 0.9;
-            if (i === idx + 1) op = local;
-            if (scrollP >= 0.999 && i === N - 1) op = 1;
-            g.userData.opacity += (op - g.userData.opacity) * 0.14;
-            setMeshesOpacity(g, g.userData.opacity);
+            if (compactMobile || reduced) {
+                op = i === stageIndex ? 1 : 0;
+            } else {
+                if (i === idx) op = local < 0.82 ? 1 : 1 - (local - 0.82) / 0.18;
+                if (i === idx + 1) op = local > 0.18 ? (local - 0.18) / 0.82 : 0;
+                if (scrollP >= 0.999 && i === N - 1) op = 1;
+            }
+            const smoothed = (g.userData.opacity || 0) + (op - (g.userData.opacity || 0)) * 0.16;
+            setStageWeight(g, smoothed);
 
-            const pop = 0.92 + g.userData.opacity * 0.1;
-            const enterY = (1 - g.userData.opacity) * 0.35;
-            g.scale.setScalar(pop);
-
-            const hoverYaw = pointer.x * 0.55;
-            const hoverPitch = pointer.y * 0.2;
-            const scrollYaw = scrollP * Math.PI * 1.25 + i * 0.15;
-            const auto = reduced ? 0 : Math.sin(t * 0.32 + i) * 0.07;
+            const hoverYaw = pointer.x * 0.65;
+            const hoverPitch = pointer.y * 0.28;
+            const scrollYaw = scrollP * Math.PI * 1.35 + i * 0.12;
+            const auto = reduced ? 0 : Math.sin(t * 0.28 + i) * 0.05;
             const ty = drag.yaw + hoverYaw + scrollYaw + auto;
-            const tx = drag.pitch + hoverPitch * 0.5;
-            g.rotation.y += (ty - g.rotation.y) * 0.1;
-            g.rotation.x += (tx - g.rotation.x) * 0.1;
-            g.position.y = g.userData.baseY - enterY + Math.sin(t * 1.15 + i) * 0.03 * g.userData.opacity;
+            const tx = drag.pitch + hoverPitch * 0.55;
+            g.rotation.y += (ty - g.rotation.y) * 0.12;
+            g.rotation.x += (tx - g.rotation.x) * 0.12;
+            const w = g.userData.opacity || 0;
+            const baseY = g.userData.baseY || 0;
+            g.position.y =
+                baseY +
+                (1 - w) * 0.42 +
+                (g.visible ? Math.sin(t * 1.05 + i) * 0.025 * w : 0);
         });
 
         const active = products[stageIndex];
@@ -692,12 +739,17 @@
         ringA.rotation.z = t * 0.15;
         ringB.rotation.z = -t * 0.1;
 
-        camera.position.x += (camTarget.x + pointer.x * 0.18 - camera.position.x) * 0.06;
-        camera.position.y += (camTarget.y - pointer.y * 0.1 - camera.position.y) * 0.06;
-        camera.position.z += (camTarget.z - camera.position.z) * 0.06;
-        camera.lookAt(0.75, 0.15, 0);
+        camera.position.x += (camTarget.x + pointer.x * 0.22 - camera.position.x) * 0.075;
+        camera.position.y += (camTarget.y - pointer.y * 0.12 - camera.position.y) * 0.075;
+        camera.position.z += (camTarget.z - camera.position.z) * 0.075;
+        camFov.current += (camFov.target - camFov.current) * 0.06;
+        if (Math.abs(camera.fov - camFov.current) > 0.05) {
+            camera.fov = camFov.current;
+            camera.updateProjectionMatrix();
+        }
+        camera.lookAt(camLook.x, camLook.y + pointer.y * -0.05, camLook.z);
 
-        shadow.material.opacity = 0.32 + Math.abs(Math.sin(t * 0.4)) * 0.08;
+        shadow.material.opacity = 0.36 + Math.abs(Math.sin(t * 0.4)) * 0.1;
         renderer.render(scene, camera);
     };
     animate();
